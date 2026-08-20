@@ -1,0 +1,5156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Stackly Enterprise Console</title>
+<meta name="description" content="Stackly Enterprise Dashboard - Performance, Skills & Request Management Console.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<style>
+/* ==========================================================================
+   STACKLY DASHBOARD — Inspired by Sahara design & Analytics Schematics
+   ========================================================================== */
+
+:root {
+  /* Brand colors */
+  --signal-red:       #B91C1C;
+  --signal-red-hover: #DC2626;
+  --signal-bright:    #EF4444;
+  --signal-glow:      rgba(185, 28, 28, 0.25);
+  
+  /* Light Theme (Default) */
+  --bg-main:          #F3F5F9;
+  --bg-sidebar:       #0F1117;
+  --bg-card:          #FFFFFF;
+  --bg-card-sub:      #F8FAFC;
+  --text-main:        #1E293B;
+  --text-muted:       #64748B;
+  --text-inverse:     #FFFFFF;
+  --border-color:     #E2E8F0;
+  --border-strong:    #CBD5E1;
+  --shadow-sm:        0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-md:        0 10px 25px rgba(15, 23, 42, 0.08);
+  --shadow-lg:        0 20px 40px rgba(15, 23, 42, 0.12);
+
+  /* Skill bar colors */
+  --color-prog:       #EF4444;
+  --color-design:     #F59E0B;
+  --color-edit:       #06B6D4;
+  --color-mktg:       #8B5CF6;
+
+  /* Fonts */
+  --font-display: 'Space Grotesk', -apple-system, sans-serif;
+  --font-body:    'Inter', -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+[data-theme="dark"] {
+  --bg-main:          #090A0F;
+  --bg-sidebar:       #06070A;
+  --bg-card:          #11131A;
+  --bg-card-sub:      #181B24;
+  --text-main:        #F1F5F9;
+  --text-muted:       #94A3B8;
+  --text-inverse:     #FFFFFF;
+  --border-color:     #222634;
+  --border-strong:    #333A4E;
+  --shadow-sm:        0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-md:        0 10px 25px rgba(0, 0, 0, 0.5);
+  --shadow-lg:        0 20px 40px rgba(0, 0, 0, 0.7);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ---------------- Layout Wrapper ---------------- */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ==========================================================================
+   SIDEBAR COMPONENT (Curved Red Top Accent like Sahara Reference)
+   ========================================================================== */
+.sidebar {
+  width: 270px;
+  background: var(--bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  box-shadow: 4px 0 25px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+
+/* Red Curved Top Header Patch */
+.sidebar-header {
+  background: linear-gradient(135deg, var(--signal-red) 0%, #991B1B 100%);
+  padding: 24px 22px;
+  border-radius: 0 0 32px 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 8px 20px rgba(185, 28, 28, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-header::after {
+  content: "";
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.sidebar-logo {
+  height: 34px;
+  width: auto;
+  filter: none !important;
+}
+
+.sidebar-brand-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+/* Navigation Links */
+.sidebar-nav {
+  padding: 30px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.nav-item-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 18px;
+  border-radius: 14px;
+  color: #94A3B8;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.nav-item-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.2;
+  transition: transform 0.25s ease, stroke 0.25s ease;
+}
+
+.nav-item-btn:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateX(4px);
+}
+
+.nav-item-btn.active {
+  background: #FFFFFF;
+  color: var(--signal-red);
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .nav-item-btn.active {
+  background: var(--signal-red);
+  color: #FFFFFF;
+}
+
+.nav-item-btn.active svg {
+  stroke: var(--signal-red);
+}
+
+[data-theme="dark"] .nav-item-btn.active svg {
+  stroke: #FFFFFF;
+}
+
+/* Sidebar Request Counter Badge */
+.badge-count {
+  margin-left: auto;
+  background: var(--signal-red);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(185, 28, 28, 0.5);
+  transition: transform 0.2s ease;
+}
+
+.nav-item-btn.active .badge-count {
+  background: var(--signal-red);
+  color: #FFFFFF;
+}
+
+.nav-item-btn:hover .badge-count {
+  transform: scale(1.1);
+}
+
+/* Sidebar Logout Button */
+.sidebar-footer {
+  padding: 20px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  border-radius: 14px;
+  color: #EF4444;
+  font-size: 15px;
+  font-weight: 600;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.logout-btn:hover {
+  background: var(--signal-red);
+  color: #FFFFFF;
+  border-color: var(--signal-red);
+  box-shadow: 0 6px 18px rgba(185, 28, 28, 0.35);
+  transform: translateY(-2px);
+}
+
+
+/* ==========================================================================
+   MAIN CONTENT AREA
+   ========================================================================== */
+.main-wrapper {
+  margin-left: 270px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Top Header Bar */
+.top-header {
+  padding: 20px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-main);
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  
+  border-bottom: 1px solid var(--border-color);
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Role Toggle Pill */
+/* User Profile Badge in Header */
+.user-header-widget {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-welcome-text {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.user-name-highlight {
+  font-weight: 700;
+  color: var(--signal-red);
+}
+
+.user-avatar-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--signal-red), #F59E0B, #8B5CF6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.user-avatar-wrap img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--bg-card);
+}
+
+/* Notification Bell */
+.notification-bell-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+  cursor: pointer;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s ease;
+}
+
+.notification-bell-btn:hover {
+  border-color: var(--signal-red);
+  color: var(--signal-red);
+  transform: translateY(-2px);
+}
+
+.notif-dot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 9px;
+  height: 9px;
+  background: var(--signal-bright);
+  border-radius: 50%;
+  border: 2px solid var(--bg-card);
+  animation: pulseNotif 2s infinite;
+}
+
+@keyframes pulseNotif {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { transform: scale(1.15); box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* Theme Switcher Button */
+.theme-toggle-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s ease;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--signal-red);
+  color: var(--signal-red);
+  transform: rotate(20deg);
+}
+
+/* Mobile Sidebar Burger */
+.mobile-burger-btn {
+  display: none;
+  border: none;
+  background: var(--bg-card);
+  padding: 8px;
+  border-radius: 8px;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+/* ---------------- Content Body Area ---------------- */
+.content-body {
+  padding: 28px 36px 48px;
+  flex: 1;
+}
+
+.tab-pane {
+  display: none;
+  animation: fadeInTab 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.tab-pane.active {
+  display: block !important;
+}
+
+@keyframes fadeInTab {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ==========================================================================
+   VIBRANT ADMIN DASHBOARD & ALL-TABS STYLES (MATCHING USER REFERENCE IMAGE)
+   ========================================================================== */
+
+/* Top Colorful Banner Cards */
+.admin-top-banner-card {
+  border-radius: 16px;
+  padding: 24px 28px;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-top-banner-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 35px rgba(0,0,0,0.18);
+}
+
+.banner-card-navy { background: linear-gradient(135deg, #2D3748 0%, #1A202C 100%); }
+.banner-card-cyan { background: linear-gradient(135deg, #00B4D8 0%, #0077B6 100%); }
+.banner-card-emerald { background: linear-gradient(135deg, #10B981 0%, #047857 100%); }
+
+.banner-lbl-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  opacity: 0.9;
+}
+
+.banner-subtext { font-size: 12.5px; opacity: 0.75; }
+
+.banner-val-number {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* Card Containers */
+.admin-card-panel {
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 28px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  height: 100%;
+}
+
+.admin-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.admin-panel-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.panel-tabs-group { display: flex; gap: 8px; }
+
+.panel-tab-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.panel-tab-btn.active { background: #6366F1; color: #FFFFFF; }
+
+/* Animated Multi-Bar Chart (Sales Report) */
+.bar-chart-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 240px;
+  padding: 20px 10px 10px;
+  border-bottom: 1px solid var(--border-color);
+  gap: 12px;
+}
+
+.bar-chart-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.bars-group-flex {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 100%;
+  width: 100%;
+  justify-content: center;
+}
+
+.single-bar {
+  flex: 1;
+  max-width: 12px;
+  border-radius: 4px 4px 0 0;
+  transition: height 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bar-dataset-1 { background: #EF4444; }
+.bar-dataset-2 { background: #3B82F6; }
+.bar-dataset-3 { background: #10B981; }
+
+.bar-month-lbl { font-size: 12px; color: var(--text-muted); margin-top: 10px; font-weight: 500; }
+
+/* Chart Legend */
+.chart-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 16px;
+  margin-bottom: 24px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-chip { width: 14px; height: 10px; border-radius: 2px; }
+
+/* Top Authors List */
+.top-authors-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+
+.author-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.author-item-row:last-child { border-bottom: none; }
+
+.author-left-info { display: flex; align-items: center; gap: 12px; }
+.author-avatar-img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.author-name { font-weight: 700; font-size: 14px; color: var(--text-main); }
+.author-role { font-size: 12px; color: var(--text-muted); }
+
+.author-right-val {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trend-arrow-down { color: #EF4444; font-size: 12px; }
+.trend-arrow-up { color: #10B981; font-size: 12px; }
+.trend-arrow-neutral { color: #F59E0B; font-size: 12px; }
+
+
+/* Wave Line Chart & 2x2 Progress Grid (Right Panel) */
+.wave-chart-container { height: 180px; width: 100%; position: relative; }
+.wave-chart-container svg { width: 100%; height: 100%; }
+
+.wave-line-blue { fill: none; stroke: #3B82F6; stroke-width: 3.5; stroke-linecap: round; }
+.wave-line-red { fill: none; stroke: #EF4444; stroke-width: 3.5; stroke-linecap: round; }
+
+.bandwidth-subtext-alert {
+  font-size: 13px;
+  color: #F59E0B;
+  font-weight: 600;
+  text-align: center;
+  margin: 16px 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* 2x2 Progress Bar Grid */
+.progress-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-prog-item { display: flex; flex-direction: column; gap: 6px; }
+.prog-item-top { display: flex; align-items: baseline; justify-content: space-between; }
+.prog-pct-big { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--text-main); }
+.prog-lbl-name { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+.prog-bar-track { height: 8px; background: var(--bg-card-sub); border-radius: 10px; overflow: hidden; border: 1px solid var(--border-color); }
+.prog-bar-fill { height: 100%; border-radius: 10px; }
+
+
+/* General Employee Styles */
+.dashboard-card {
+  background: var(--bg-card);
+  border-radius: 24px;
+  padding: 28px 32px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.emp-kpi-card {
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.3s ease;
+}
+
+.emp-kpi-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--signal-red);
+  box-shadow: var(--shadow-md);
+}
+
+.emp-kpi-icon {
+  width: 48px; height: 48px; border-radius: 14px; background: rgba(185, 28, 28, 0.1); color: var(--signal-red); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
+}
+.emp-kpi-val { font-family: var(--font-display); font-size: 24px; font-weight: 800; color: var(--text-main); line-height: 1.1; }
+.emp-kpi-lbl { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+.hero-points-card {
+  background: var(--bg-card);
+  border-radius: 28px;
+  padding: 32px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+}
+
+.hero-left-group { display: flex; align-items: center; gap: 32px; }
+.gauge-circle-container { position: relative; width: 110px; height: 110px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.gauge-circle-container svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+.gauge-bg-ring { fill: none; stroke: var(--bg-card-sub); stroke-width: 9; }
+.gauge-progress-ring { fill: none; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 283; stroke-dashoffset: 283; transition: stroke-dashoffset 1.8s ease-out; }
+.avatar-inside-gauge { position: absolute; width: 82px; height: 82px; border-radius: 50%; overflow: hidden; border: 3px solid var(--bg-card); box-shadow: var(--shadow-sm); }
+.avatar-inside-gauge img { width: 100%; height: 100%; object-fit: cover; }
+.big-points-number { font-family: var(--font-display); font-size: 68px; font-weight: 800; line-height: 1; color: var(--text-main); letter-spacing: -0.03em; }
+
+.hero-text-block h3 { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
+.hero-text-block p { color: var(--text-muted); font-size: 15px; margin: 0; }
+.hero-rating-box { text-align: right; }
+.rating-sub-label { font-size: 13px; color: var(--text-muted); font-weight: 500; margin-bottom: 4px; }
+.rating-big-value { font-family: var(--font-display); font-size: 52px; font-weight: 800; color: var(--text-main); line-height: 1; }
+.stars-row { display: flex; gap: 4px; color: #F59E0B; font-size: 18px; margin-top: 6px; justify-content: flex-end; }
+
+.skills-card-inner { display: flex; align-items: center; gap: 32px; }
+.skills-mini-gauge { position: relative; width: 130px; height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+.gauge-center-text { position: absolute; text-align: center; }
+.gauge-center-num { font-family: var(--font-display); font-size: 32px; font-weight: 800; color: var(--text-main); line-height: 1; }
+.gauge-center-sub { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+.skills-list { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.skill-bar-row { display: flex; align-items: center; gap: 14px; }
+.skill-color-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.skill-name-text { width: 130px; font-weight: 600; font-size: 14px; color: var(--text-main); }
+.skill-track-outer { flex: 1; height: 7px; background: var(--bg-card-sub); border-radius: 10px; overflow: hidden; border: 1px solid var(--border-color); }
+.skill-track-fill { height: 100%; border-radius: 10px; width: 0%; transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.skill-pct-label { width: 36px; text-align: right; font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--text-muted); }
+
+.ratings-card-inner { display: flex; gap: 28px; }
+.ratings-summary-col { padding-right: 24px; border-right: 1px solid var(--border-color); min-width: 140px; }
+.rating-headline-score { font-family: var(--font-display); font-size: 46px; font-weight: 800; color: var(--text-main); line-height: 1; }
+.rating-headline-score span { font-size: 20px; color: var(--text-muted); font-weight: 500; }
+.completed-req-badge { margin-top: 20px; font-size: 13px; font-weight: 600; color: var(--signal-red); }
+.completed-req-badge strong { font-family: var(--font-mono); font-size: 15px; }
+
+.requests-mini-feed { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.request-item-mini { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--bg-card-sub); border-radius: 14px; border: 1px solid var(--border-color); transition: all 0.25s ease; }
+.request-item-mini:hover { transform: translateX(4px); border-color: var(--signal-red); }
+.mini-item-avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+.mini-item-info { flex: 1; min-width: 0; }
+.mini-item-title { font-size: 14px; font-weight: 600; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-item-author { font-size: 12px; color: var(--text-muted); }
+.mini-item-rating { font-weight: 700; font-size: 13px; color: #F59E0B; display: flex; align-items: center; gap: 3px; }
+
+.recommended-section { margin-top: 32px; }
+.section-head-flex { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.sec-title-with-icon { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--text-main); }
+.carousel-nav-btns { display: flex; gap: 8px; }
+.carousel-arrow-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--bg-card); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; color: var(--text-main); cursor: pointer; transition: all 0.2s ease; box-shadow: var(--shadow-sm); }
+.carousel-arrow-btn:hover { background: var(--signal-red); color: #FFFFFF; border-color: var(--signal-red); }
+.recommended-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.recommend-card { background: var(--bg-card); border-radius: 20px; padding: 22px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 16px; transition: all 0.3s ease; cursor: pointer; }
+.recommend-card:hover { transform: translateY(-4px); border-color: var(--signal-red); box-shadow: var(--shadow-md); }
+.recommend-icon-box { width: 48px; height: 48px; border-radius: 14px; background: var(--bg-card-sub); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; color: var(--signal-red); font-size: 20px; flex-shrink: 0; transition: all 0.3s ease; }
+.recommend-card:hover .recommend-icon-box { background: var(--signal-red); color: #FFFFFF; border-color: var(--signal-red); }
+.recommend-info { flex: 1; }
+.recommend-cat { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+.recommend-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--text-main); margin-top: 2px; }
+.learn-action-btn { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-main); transition: gap 0.2s ease, color 0.2s ease; }
+.recommend-card:hover .learn-action-btn { color: var(--signal-red); gap: 10px; }
+
+.profile-card-header { display: flex; align-items: center; gap: 24px; margin-bottom: 32px; padding-bottom: 28px; border-bottom: 1px solid var(--border-color); }
+.profile-avatar-large { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 4px solid var(--signal-red); }
+.profile-details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+.form-group-item label { display: block; font-size: 12px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 6px; }
+.form-group-item input, .form-group-item select, .form-group-item textarea { width: 100%; background: var(--bg-card-sub); border: 1px solid var(--border-strong); border-radius: 12px; padding: 12px 16px; color: var(--text-main); font-family: var(--font-body); font-size: 14px; transition: border-color 0.25s ease; }
+.form-group-item input:focus, .form-group-item select:focus, .form-group-item textarea:focus { outline: none; border-color: var(--signal-red); background: var(--bg-card); }
+
+.request-toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; gap: 16px; flex-wrap: wrap; }
+.request-filter-pills { display: flex; gap: 8px; }
+.req-pill-btn { padding: 8px 18px; border-radius: 20px; border: 1px solid var(--border-color); background: var(--bg-card); font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.25s ease; }
+.req-pill-btn.active, .req-pill-btn:hover { background: var(--signal-red); color: #FFFFFF; border-color: var(--signal-red); }
+.btn-primary-stackly { background: var(--signal-red); color: #FFFFFF; border: none; border-radius: 14px; padding: 12px 24px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s ease; box-shadow: 0 4px 14px rgba(185, 28, 28, 0.35); }
+.btn-primary-stackly:hover { background: var(--signal-red-hover); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(185, 28, 28, 0.45); }
+
+.table-custom { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+.table-custom th { padding: 12px 18px; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); text-transform: uppercase; border: none; }
+.table-custom td { padding: 16px 18px; background: var(--bg-card-sub); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); font-size: 14px; }
+.table-custom td:first-child { border-left: 1px solid var(--border-color); border-top-left-radius: 14px; border-bottom-left-radius: 14px; }
+.table-custom td:last-child { border-right: 1px solid var(--border-color); border-top-right-radius: 14px; border-bottom-right-radius: 14px; }
+
+.status-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; font-family: var(--font-mono); }
+.status-badge.in-progress { background: rgba(245, 158, 11, 0.15); color: #D97706; }
+.status-badge.completed { background: rgba(16, 185, 129, 0.15); color: #059669; }
+.status-badge.pending { background: rgba(239, 68, 68, 0.15); color: #DC2626; }
+
+.podium-container { display: flex; align-items: flex-end; justify-content: center; gap: 24px; margin: 20px 0 40px; }
+.podium-card { background: var(--bg-card); border-radius: 24px; padding: 24px 20px; text-align: center; border: 1px solid var(--border-color); box-shadow: var(--shadow-md); flex: 1; max-width: 220px; transition: transform 0.3s ease; position: relative; }
+.podium-card:hover { transform: translateY(-8px); }
+.podium-card.gold { border-color: #F59E0B; box-shadow: 0 12px 30px rgba(245, 158, 11, 0.25); transform: translateY(-16px); }
+.podium-crown { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 24px; }
+.podium-avatar { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; border: 3px solid var(--border-color); }
+.gold .podium-avatar { border-color: #F59E0B; }
+.silver .podium-avatar { border-color: #94A3B8; }
+.bronze .podium-avatar { border-color: #B45309; }
+
+.modal-backdrop-custom { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6);  z-index: 1000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.modal-backdrop-custom.is-open { opacity: 1; pointer-events: auto; }
+.modal-box { background: var(--bg-card); border-radius: 24px; width: 90%; max-width: 520px; padding: 32px; box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); transform: scale(0.9); transition: transform 0.3s ease; }
+.modal-backdrop-custom.is-open .modal-box { transform: scale(1); }
+
+.notif-drawer { position: absolute; top: 55px; right: 0; width: 340px; background: var(--bg-card); border-radius: 20px; box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); padding: 20px; display: none; z-index: 200; animation: fadeInDown 0.3s ease forwards; }
+.notif-drawer.is-active { display: block; }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 1024px) {
+  .hero-points-card { flex-direction: column; text-align: center; }
+  .hero-left-group { flex-direction: column; }
+  .hero-rating-box { text-align: center; }
+  .stars-row { justify-content: center; }
+  .skills-card-inner, .ratings-card-inner { flex-direction: column; }
+  .ratings-summary-col { border-right: none; border-bottom: 1px solid var(--border-color); padding-right: 0; padding-bottom: 18px; width: 100%; text-align: center; }
+  .progress-grid-2x2 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 991px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.mobile-open { transform: translateX(0); }
+  .main-wrapper { margin-left: 0; }
+  .mobile-burger-btn { display: flex; }
+  .top-header { padding: 16px 20px; }
+  .content-body { padding: 20px; }
+}
+
+/* ---- High-Definition (HD) Crisp Clear Hero Image Override ---- */
+.page-hero-bg {
+  image-rendering: -webkit-optimize-contrast !important;
+  filter: brightness(1.04) contrast(1.06) !important;
+}
+.page-hero-bg::before {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: linear-gradient(180deg, rgba(7,7,7,0.18) 0%, rgba(7,7,7,0.48) 100%) !important;
+}
+.hero-photo-wrap img, .hero-photo-wrap video, .hero-visual img, .auth-visual img, .img-rounded-frame img {
+  filter: brightness(1.03) contrast(1.05) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  image-rendering: -webkit-optimize-contrast !important;
+}
+
+
+/* ==========================================================================
+   GUARANTEED FULL HIGH-CONTRAST TEXT VISIBILITY & LEGIBILITY
+   ========================================================================== */
+/* Dark Theme High Contrast Text Overrides */
+[data-theme="dark"] .text-muted,
+[data-theme="dark"] .text-secondary,
+[data-theme="dark"] p.text-muted,
+[data-theme="dark"] p.small,
+[data-theme="dark"] .small.text-muted,
+[data-theme="dark"] .card-title-text + p,
+[data-theme="dark"] .dashboard-card p,
+[data-theme="dark"] .table-subtext,
+[data-theme="dark"] .text-mist-dim,
+[data-theme="dark"] .text-muted.small,
+[data-theme="dark"] .small.text-muted,
+[data-theme="dark"] .text-muted.x-small {
+  color: #CBD5E1 !important; /* High contrast silver-white */
+}
+
+[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3,
+[data-theme="dark"] h4, [data-theme="dark"] h5, [data-theme="dark"] h6,
+[data-theme="dark"] .card-title-text, [data-theme="dark"] strong,
+[data-theme="dark"] th, [data-theme="dark"] td,
+[data-theme="dark"] .h1, [data-theme="dark"] .h2, [data-theme="dark"] .h3,
+[data-theme="dark"] .h4, [data-theme="dark"] .h5, [data-theme="dark"] .h6 {
+  color: #F8FAFC !important; /* Crisp white */
+}
+
+[data-theme="dark"] .bg-light,
+[data-theme="dark"] .bg-white {
+  background-color: #1A1F2C !important;
+  color: #F1F5F9 !important;
+  border-color: #2D3748 !important;
+}
+
+[data-theme="dark"] label,
+[data-theme="dark"] .form-label {
+  color: #E2E8F0 !important;
+}
+
+/* Light Theme High Contrast Text Overrides */
+:root:not([data-theme="dark"]) .text-muted,
+:root:not([data-theme="dark"]) .text-secondary,
+:root:not([data-theme="dark"]) p.text-muted,
+:root:not([data-theme="dark"]) p.small,
+:root:not([data-theme="dark"]) .card-title-text + p {
+  color: #475569 !important; /* Crisp dark slate */
+}
+
+:root:not([data-theme="dark"]) h1, :root:not([data-theme="dark"]) h2,
+:root:not([data-theme="dark"]) h3, :root:not([data-theme="dark"]) h4,
+:root:not([data-theme="dark"]) h5, :root:not([data-theme="dark"]) h6,
+:root:not([data-theme="dark"]) .card-title-text, :root:not([data-theme="dark"]) strong {
+  color: #0F172A !important;
+}
+
+/* Universal Typography & Contrast Guard */
+.card-title-text {
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+}
+
+p, span, td, th, label, button, a {
+  opacity: 1 !important;
+}
+
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS & HAMBURGER MENU WITH STACKLY LOGO
+   ========================================================================== */
+@media (max-width: 991px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1100 !important;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0) !important;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.85) !important;
+  }
+
+  .mobile-burger-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(185, 28, 28, 0.18) !important;
+    border: 1px solid rgba(239, 68, 68, 0.45) !important;
+    color: #FF4D4D !important;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .mobile-burger-btn:hover {
+    background: rgba(185, 28, 28, 0.3) !important;
+    transform: scale(1.05);
+  }
+
+  .mobile-logo-brand {
+    display: flex !important;
+    align-items: center;
+  }
+
+  .main-wrapper {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .top-header {
+    padding: 12px 16px !important;
+  }
+
+  .page-title {
+    font-size: 17px !important;
+  }
+
+  .content-body {
+    padding: 16px 12px 40px !important;
+  }
+
+  .dashboard-card, .admin-card-panel {
+    padding: 16px 14px !important;
+    border-radius: 14px !important;
+  }
+
+  .banner-val-number {
+    font-size: 30px !important;
+  }
+
+  .table-responsive {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+
+
+/* ==========================================================================
+   PERFECT STABLE MOBILE VIEW (ZERO HORIZONTAL SCROLL & ROCK-SOLID TYPOGRAPHY)
+   ========================================================================== */
+html {
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+body {
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  position: relative !important;
+  touch-action: pan-y !important; /* Prevents side-swiping wobble */
+}
+
+*, *::before, *::after {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 991px) {
+  html, body, .app-container, .main-wrapper, .content-body, .container-max, section, div, header, footer {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  table {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  h1, h2, h3, h4, h5, h6, p, span, a, div, td, th, label, input, button {
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    hyphens: auto;
+  }
+
+  .h-rail, .marquee-wrap, .img-rotator-frame, .hero-visual, .whitepaper-card, .office-card, .sidebar, .top-header {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  .nav-inner, .stackly-nav {
+    max-width: 100% !important;
+  }
+}
+
+
+*, *::before, *::after {
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+@media (max-width: 991px) {
+  html, body, .app-container, .main-wrapper, .content-body, .container-max, section, div, header, footer {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  table {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  h1, h2, h3, h4, h5, h6, p, span, a, div, td, th, label {
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    hyphens: auto;
+  }
+
+  .h-rail, .marquee-wrap, .img-rotator-frame, .hero-visual, .whitepaper-card, .office-card {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  .nav-inner, .stackly-nav {
+    max-width: 100% !important;
+  }
+}
+
+
+/* ---- Full View Mobile Dashboard Overlay & Scroll Lock ---- */
+body.menu-open { overflow: hidden !important; touch-action: none !important; }
+
+@media (max-width: 991px) {
+  .sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    z-index: 99999 !important;
+    transform: translateY(-100%) !important;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateY(0) !important;
+  }
+}
+
+
+/* Guaranteed Hamburger Clickability */
+.nav-burger, .mobile-burger-btn {
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 10005 !important;
+}
+
+
+/* ==========================================================================
+   REMOVE DESKTOP NAV TEXT FROM MOBILE BACKGROUND
+   ========================================================================== */
+@media (max-width: 991px) {
+  .nav-links, .nav-actions,
+  .stackly-nav .nav-links, .stackly-nav .nav-actions,
+  .stackly-nav ul, .stackly-nav .btn-login, .stackly-nav .btn-stackly {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    height: 0 !important;
+    width: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+
+/* ==========================================================================
+   100% ELIMINATE BACKGROUND DESKTOP NAV TEXT LEAK ACROSS ALL VIEWPORTS
+   ========================================================================== */
+.stackly-nav .nav-inner {
+  overflow: hidden !important;
+  flex-wrap: nowrap !important;
+}
+
+.nav-links {
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+
+.nav-links a {
+  white-space: nowrap !important;
+}
+
+@media (max-width: 991px) {
+  .nav-links,
+  .nav-actions,
+  .stackly-nav .nav-links,
+  .stackly-nav .nav-actions,
+  .stackly-nav ul,
+  .stackly-nav li,
+  .stackly-nav .btn-login,
+  .stackly-nav .btn-stackly {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    max-width: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: absolute !important;
+    top: -9999px !important;
+    left: -9999px !important;
+  }
+}
+
+
+
+
+/* ==========================================================================
+   REMOVE TOP NAVBAR BAR GAP & ENSURE SEAMLESS FULL-BLEED HERO BACKGROUND
+   ========================================================================== */
+.stackly-nav {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 16px 0 0 0 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+}
+
+.stackly-nav.scrolled {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  padding: 10px 0 0 0 !important;
+}
+
+/* Ensure hero section extends seamlessly to the top edge */
+.hero, .page-hero, .page-hero-bg {
+  margin-top: 0 !important;
+  padding-top: 140px !important;
+}
+
+body, html {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+
+/* ==========================================================================
+   UNIQUE MODERN GLASS MASK NAVBAR (FLOATING PILL AT TOP -> GLASS HEADER ON SCROLL)
+   ========================================================================== */
+.stackly-nav {
+  position: fixed !important;
+  top: 16px !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+  transition: top 0.35s ease, padding 0.35s ease, background-color 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease !important;
+}
+
+.stackly-nav .nav-inner {
+  pointer-events: auto !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  background: rgba(18, 18, 18, 0.88) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 100px !important;
+  padding: 8px 14px 8px 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Unique State on Scroll: Transforms seamlessly to top 0 glass mask header */
+.stackly-nav.scrolled,
+.stackly-nav.is-scrolled {
+  top: 0 !important;
+  padding: 10px 0 !important;
+  background: rgba(10, 12, 18, 0.94) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border-bottom: 1px solid rgba(239, 68, 68, 0.35) !important;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.85), 0 0 25px rgba(185, 28, 28, 0.2) !important;
+}
+
+.stackly-nav.scrolled .nav-inner,
+.stackly-nav.is-scrolled .nav-inner {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 4px 0 !important;
+}
+
+@media (max-width: 991px) {
+  .stackly-nav {
+    top: 12px !important;
+  }
+  .stackly-nav.scrolled,
+  .stackly-nav.is-scrolled {
+    top: 0 !important;
+    padding: 8px 0 !important;
+  }
+}
+
+
+/* ==========================================================================
+   STRICT STACKLY LOGO ISOLATION (ZERO BACKGROUND TEXT BEHIND LOGO)
+   ========================================================================== */
+.brand {
+  position: relative !important;
+  z-index: 10005 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  background: transparent !important;
+  flex-shrink: 0 !important;
+  text-decoration: none !important;
+}
+
+.brand::before, .brand::after {
+  display: none !important;
+  content: "" !important;
+}
+
+.brand-img {
+  position: relative !important;
+  z-index: 10006 !important;
+  display: block !important;
+  height: 34px !important;
+  width: auto !important;
+  object-fit: contain !important;
+}
+
+.nav-inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+}
+
+
+
+/* 2. Desktop State (992px and up): Display inside the capsule pill ONLY */
+@media (min-width: 992px) {
+  .nav-links {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 4px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 50px !important;
+    overflow: hidden !important;
+  }
+
+  .nav-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+}
+
+/* 3. Mobile & Tablet State (991px and down): 100% Destroy from flow */
+@media (max-width: 991px) {
+  .nav-links,
+  .nav-actions,
+  .stackly-nav .nav-links,
+  .stackly-nav .nav-actions,
+  .stackly-nav ul,
+  .stackly-nav li,
+  .stackly-nav a:not(.brand) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    top: -99999px !important;
+    left: -99999px !important;
+  }
+}
+
+
+
+/* ==========================================================================
+   100% DESTROY MOBILE PANEL & OVERLAY ON DESKTOP (ELIMINATE ALL BACKGROUND LEAKS)
+   ========================================================================== */
+.mobile-panel,
+.mobile-overlay {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  top: -99999px !important;
+  left: -99999px !important;
+  width: 0 !important;
+  height: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  overflow: hidden !important;
+}
+
+@media (max-width: 991px) {
+  .mobile-panel {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    z-index: 99999 !important;
+    background: #090A0F !important;
+    background: linear-gradient(180deg, #0C0F17 0%, #06070A 100%) !important;
+    padding: 24px 20px 40px !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(-100%) !important;
+    transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    overflow-y: auto !important;
+    font-size: 16px !important;
+    line-height: normal !important;
+  }
+
+  .mobile-panel.is-open {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+  }
+
+  .mobile-overlay.is-open {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 99998 !important;
+  }
+}
+
+
+
+
+/* ==========================================================================
+   PERFECT HERO READOUT STATS ON MOBILE VIEW (NO VERTICAL LETTER BREAKS)
+   ========================================================================== */
+@media (max-width: 767px) {
+  .hero-readout {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+    margin-top: 36px !important;
+    padding-top: 20px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+    width: 100% !important;
+  }
+
+  .hero-readout .ro-item {
+    padding: 10px 4px !important;
+    margin-right: 0 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  .hero-readout .ro-item:last-child {
+    border-right: none !important;
+  }
+
+  .hero-readout .ro-val {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.02em !important;
+    word-break: normal !important;
+    color: #FFFFFF !important;
+  }
+
+  .hero-readout .ro-label {
+    font-size: 9px !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    hyphens: none !important;
+    text-align: center !important;
+    margin-top: 4px !important;
+    letter-spacing: 0.04em !important;
+    color: #CBD5E1 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-readout {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .hero-readout .ro-item {
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding-bottom: 14px !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+  }
+
+  .hero-readout .ro-item:last-child {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+  }
+
+  .hero-readout .ro-val {
+    font-size: 30px !important;
+  }
+
+  .hero-readout .ro-label {
+    font-size: 11px !important;
+    text-align: left !important;
+  }
+}
+
+
+/* ==========================================================================
+   PERFECT ZERO-LEAK CAPSULE NAVBAR (CLEAN UNIFIED & FULLY CONTAINED)
+   ========================================================================== */
+.stackly-nav {
+  position: fixed !important;
+  top: 16px !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+}
+
+.stackly-nav .nav-inner {
+  pointer-events: auto !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  background: rgba(18, 18, 18, 0.92) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 100px !important;
+  padding: 8px 14px 8px 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
+  overflow: hidden !important;
+  position: relative !important;
+  z-index: 1000 !important;
+}
+
+.stackly-nav.scrolled,
+.stackly-nav.is-scrolled {
+  top: 0 !important;
+  padding: 8px 0 !important;
+  background: rgba(10, 12, 18, 0.94) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border-bottom: 1px solid rgba(239, 68, 68, 0.35) !important;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.85) !important;
+}
+
+.stackly-nav.scrolled .nav-inner,
+.stackly-nav.is-scrolled .nav-inner {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 4px 0 !important;
+}
+
+@media (min-width: 992px) {
+  .stackly-nav .nav-links {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    align-items: center !important;
+    gap: 6px !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 4px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 50px !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: auto !important;
+    height: auto !important;
+    font-size: 14px !important;
+    line-height: normal !important;
+  }
+
+  .stackly-nav .nav-links li,
+  .stackly-nav .nav-links a {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .stackly-nav .nav-actions {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    align-items: center !important;
+    gap: 8px !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+  }
+
+  .stackly-nav .nav-burger {
+    display: none !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .stackly-nav {
+    top: 12px !important;
+  }
+
+  .stackly-nav .nav-inner {
+    padding: 8px 16px !important;
+    border-radius: 50px !important;
+    max-width: calc(100% - 24px) !important;
+  }
+
+  .stackly-nav .nav-links,
+  .stackly-nav .nav-links *,
+  .stackly-nav .nav-links li,
+  .stackly-nav .nav-links a,
+  .stackly-nav .nav-actions,
+  .stackly-nav .nav-actions *,
+  .stackly-nav .btn-login,
+  .stackly-nav .btn-stackly,
+  .stackly-nav ul,
+  .stackly-nav li {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    max-width: 0 !important;
+    max-height: 0 !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+    position: absolute !important;
+    top: -99999px !important;
+    left: -99999px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    clip: rect(0 0 0 0) !important;
+  }
+
+  .stackly-nav .brand,
+  .stackly-nav .brand *,
+  .stackly-nav .brand-img {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    width: auto !important;
+    height: 34px !important;
+    position: relative !important;
+    z-index: 1000 !important;
+  }
+
+  .stackly-nav .nav-burger,
+  .stackly-nav .nav-burger * {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 1000 !important;
+  }
+}
+
+
+/* ==========================================================================
+   ULTIMATE ABSOLUTE OVERFLOW KILLER (CLIP-PATH CAPSULE MASK)
+   ========================================================================== */
+.stackly-nav {
+  position: fixed !important;
+  top: 16px !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+}
+
+.stackly-nav .nav-inner {
+  pointer-events: auto !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  background: rgba(18, 18, 18, 0.94) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 100px !important;
+  padding: 8px 14px 8px 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
+  overflow: hidden !important;
+  position: relative !important;
+  z-index: 1000 !important;
+  clip-path: inset(0 round 100px) !important;
+  -webkit-clip-path: inset(0 round 100px) !important;
+}
+
+.stackly-nav .nav-links {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  margin: 0 !important;
+  padding: 4px !important;
+  transform: none !important;
+  float: none !important;
+}
+
+.stackly-nav .nav-links li,
+.stackly-nav .nav-links a {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  transform: none !important;
+  float: none !important;
+}
+
+@media (max-width: 991px) {
+  .stackly-nav .nav-links,
+  .stackly-nav .nav-links *,
+  .stackly-nav .nav-actions,
+  .stackly-nav .nav-actions * {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    top: -99999px !important;
+    left: -99999px !important;
+    width: 0 !important;
+    height: 0 !important;
+    font-size: 0 !important;
+  }
+}
+
+
+/* ==========================================================================
+   PERFECT FULL-WIDTH TOP HEADER WITH CAPSULE NAVBAR (MATCHING REFERENCE PHOTO)
+   ========================================================================== */
+body {
+  padding-top: 74px !important;
+}
+
+.hero, .page-hero {
+  margin-top: 0 !important;
+  padding-top: 60px !important;
+}
+
+.stackly-nav {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 10000 !important;
+  background: #06070A !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 10px 24px !important;
+  margin: 0 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8) !important;
+  overflow: hidden !important;
+}
+
+.stackly-nav .nav-inner {
+  pointer-events: auto !important;
+  max-width: 1280px !important;
+  margin: 0 auto !important;
+  background: rgba(20, 22, 30, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 100px !important;
+  padding: 6px 12px 6px 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  width: 100% !important;
+  position: relative !important;
+  z-index: 10001 !important;
+}
+
+@media (min-width: 992px) {
+  .stackly-nav .nav-links {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    align-items: center !important;
+    gap: 4px !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 3px !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 50px !important;
+    position: static !important;
+  }
+
+  .stackly-nav .nav-links li {
+    display: block !important;
+    position: static !important;
+  }
+
+  .stackly-nav .nav-links a {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 8px 18px !important;
+    font-family: var(--font-body) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #CBD5E1 !important;
+    border-radius: 30px !important;
+    text-decoration: none !important;
+    transition: all 0.25s ease !important;
+    white-space: nowrap !important;
+    position: static !important;
+  }
+
+  .stackly-nav .nav-links a:hover {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .stackly-nav .nav-links a.active {
+    color: #070707 !important;
+    background: #FFFFFF !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 18px rgba(255, 255, 255, 0.4) !important;
+  }
+
+  .stackly-nav .nav-actions {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    gap: 12px !important;
+    position: static !important;
+  }
+
+  .stackly-nav .btn-login {
+    color: #CBD5E1 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    padding: 8px 14px !important;
+    position: static !important;
+  }
+
+  .stackly-nav .btn-login:hover {
+    color: #FFFFFF !important;
+  }
+
+  .stackly-nav .btn-stackly {
+    padding: 8px 20px !important;
+    border-radius: 30px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    position: static !important;
+  }
+
+  .stackly-nav .nav-burger {
+    display: none !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .stackly-nav {
+    padding: 10px 16px !important;
+  }
+
+  .stackly-nav .nav-links,
+  .stackly-nav .nav-links *,
+  .stackly-nav .nav-actions,
+  .stackly-nav .nav-actions * {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    top: -99999px !important;
+  }
+
+  .stackly-nav .nav-burger {
+    display: flex !important;
+  }
+}
+
+
+/* ==========================================================================
+   PERFECT DASHBOARD MOBILE HEADER ALIGNMENT (ZERO TEXT OVERLAP)
+   ========================================================================== */
+@media (max-width: 991px) {
+  .top-header {
+    padding: 10px 14px !important;
+    height: 64px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    background: rgba(10, 12, 18, 0.96) !important;
+    backdrop-filter: blur(16px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .top-header > .d-flex {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .top-header .mobile-burger-btn {
+    flex-shrink: 0 !important;
+    width: 38px !important;
+    height: 38px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 8px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .top-header .mobile-logo-brand {
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .top-header .mobile-logo-brand img {
+    height: 28px !important;
+    width: auto !important;
+  }
+
+  .top-header .page-title,
+  #header-tab-title {
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 140px !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    color: #F8FAFC !important;
+  }
+
+  .top-header .header-right {
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .top-header .theme-toggle-btn {
+    width: 36px !important;
+    height: 36px !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+  }
+
+  .top-header .user-avatar-wrap {
+    width: 36px !important;
+    height: 36px !important;
+    flex-shrink: 0 !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(239, 68, 68, 0.4) !important;
+  }
+
+  .top-header .user-avatar-wrap img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .top-header .page-title,
+  #header-tab-title {
+    display: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   STICKY MOBILE DASHBOARD HEADER NAVBAR
+   ========================================================================== */
+@media (max-width: 991px) {
+  body {
+    overflow-x: hidden !important;
+  }
+
+  .dashboard-layout,
+  .dashboard-wrapper,
+  .main-content,
+  .content-body {
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+  }
+
+  .top-header {
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 9999 !important;
+    background: rgba(10, 12, 18, 0.96) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.85) !important;
+  }
+}
+
+
+/* ==========================================================================
+   10000% GUARANTEED CLICKABLE HAMBURGER BUTTON FIX
+   ========================================================================== */
+.stackly-nav .nav-burger,
+.nav-burger,
+#burgerBtn,
+.mobile-burger-btn {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  position: relative !important;
+  z-index: 10005 !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  user-select: none !important;
+  touch-action: manipulation !important;
+}
+
+.nav-burger *,
+#burgerBtn * {
+  pointer-events: none !important;
+}
+
+
+/* ==========================================================================
+   STRICT HAMBURGER BUTTON CONTROLLER: DESKTOP HIDDEN, MOBILE ONLY
+   ========================================================================== */
+@media (min-width: 992px) {
+  .stackly-nav .nav-burger,
+  .nav-burger,
+  #burgerBtn {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    position: absolute !important;
+    top: -99999px !important;
+    left: -99999px !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .stackly-nav .nav-burger,
+  .nav-burger,
+  #burgerBtn {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    position: relative !important;
+    z-index: 10005 !important;
+    user-select: none !important;
+    touch-action: manipulation !important;
+  }
+
+  .nav-burger *,
+  #burgerBtn * {
+    pointer-events: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   100% WORKING MOBILE DRAWER MENU SYSTEM (SMOOTH SLIDE & PERFECT LOCK)
+   ========================================================================== */
+.mobile-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  z-index: 99990 !important;
+  background: rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.3s ease, visibility 0.3s ease !important;
+}
+
+.mobile-overlay.is-open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.mobile-panel {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  z-index: 99999 !important;
+  background: #06070A !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 24px 28px !important;
+  transform: translateY(-100%) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, visibility 0.3s ease !important;
+  overflow-y: auto !important;
+}
+
+.mobile-panel.is-open {
+  transform: translateY(0) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.mobile-menu-links {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  margin-top: 32px !important;
+}
+
+.mobile-menu-links a {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  color: #F8FAFC !important;
+  text-decoration: none !important;
+  padding: 10px 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+body.menu-open { overflow: hidden !important; touch-action: none !important; }
+
+
+/* ==========================================================================
+   PERFECT MOBILE TEXT WRAPPING & ZERO CUTOFF PROTECTION
+   ========================================================================== */
+@media (max-width: 991px) {
+  p, span, h1, h2, h3, h4, h5, h6, a, li, .fc-text {
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+    max-width: 100% !important;
+  }
+
+  .footer-contact-item,
+  .fc-text,
+  footer a {
+    font-size: 13px !important;
+    word-break: break-all !important;
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
+    display: inline-block !important;
+    max-width: 100% !important;
+  }
+
+  .btn-stackly,
+  .btn-primary,
+  .btn-cta,
+  .btn-outline-s,
+  button,
+  .btn,
+  a.btn-stackly {
+    white-space: normal !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    hyphens: none !important;
+    word-break: normal !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+
+
+/* ==========================================================================
+   UNBEATABLE 100% RELIABLE MOBILE DRAWER MENU
+   ========================================================================== */
+#mobilePanel,
+.mobile-panel {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  z-index: 999999 !important;
+  background: #06070A !important;
+  background-color: #06070A !important;
+  padding: 24px 28px !important;
+  overflow-y: auto !important;
+}
+
+#mobilePanel.is-open,
+.mobile-panel.is-open {
+  display: flex !important;
+  flex-direction: column !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+
+#mobileOverlay,
+.mobile-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 999998 !important;
+  background: rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+#mobileOverlay.is-open,
+.mobile-overlay.is-open {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+#mobilePanel a,
+.mobile-panel a,
+.mobile-menu-links a {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  color: #FFFFFF !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  padding: 14px 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+
+/* ==========================================================================
+   200000% UNBEATABLE HAMBURGER TOUCH & CLICK GUARANTEE
+   ========================================================================== */
+.stackly-nav .nav-burger,
+.nav-burger,
+#burgerBtn {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  position: relative !important;
+  z-index: 200000 !important;
+  user-select: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  touch-action: manipulation !important;
+}
+
+.nav-burger *,
+#burgerBtn * {
+  pointer-events: none !important;
+}
+
+
+/* ==========================================================================
+   UNBREAKABLE 100% STICKY DASHBOARD MOBILE HEADER
+   ========================================================================== */
+.top-header,
+header.top-header {
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 99999 !important;
+  flex-shrink: 0 !important;
+  background: rgba(10, 12, 18, 0.96) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.9) !important;
+}
+
+@media (max-width: 991px) {
+  .dashboard-layout,
+  .dashboard-wrapper,
+  .app-container {
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+  }
+
+  .main-content {
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+    position: relative !important;
+  }
+
+  .content-body,
+  .tab-content,
+  .tab-pane {
+    position: relative !important;
+    z-index: 1 !important;
+  }
+}
+
+
+/* ==========================================================================
+   DASHBOARD MOBILE DRAWER OVERLAY (100% OVER TOP HEADER)
+   ========================================================================== */
+@media (max-width: 991px) {
+  .top-header,
+  header.top-header {
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 1000 !important;
+    flex-shrink: 0 !important;
+    background: rgba(10, 12, 18, 0.96) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+
+  /* Force mobile menu drawer & sidebar to sit ON TOP of top-header */
+  .sidebar,
+  #sidebar,
+  .mobile-sidebar-drawer,
+  .sidebar-drawer,
+  .mobile-panel,
+  #mobilePanel {
+    z-index: 999999 !important;
+    background: #06070A !important;
+    background-color: #06070A !important;
+    position: fixed !important;
+  }
+
+  .sidebar-overlay,
+  .mobile-overlay,
+  #mobileOverlay {
+    z-index: 999998 !important;
+    position: fixed !important;
+  }
+}
+
+
+/* ==========================================================================
+   PERFECT EVEN ALIGNMENT FOR ALL DASHBOARD SIDEBAR & MOBILE MENU BUTTONS
+   ========================================================================== */
+.sidebar-nav,
+.mobile-sidebar-nav {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  padding: 12px 16px !important;
+  width: 100% !important;
+}
+
+.nav-item-btn {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  padding: 14px 18px !important;
+  border-radius: 12px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  text-align: left !important;
+  border: 1px solid transparent !important;
+  transition: all 0.25s ease !important;
+  box-sizing: border-box !important;
+}
+
+.nav-item-btn svg {
+  width: 20px !important;
+  height: 20px !important;
+  flex-shrink: 0 !important;
+}
+
+.nav-item-btn span {
+  flex: 1 1 auto !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+}
+
+.nav-item-btn .nav-badge,
+.nav-item-btn .badge-num,
+.nav-item-btn span:last-child:not(:first-child) {
+  margin-left: auto !important;
+  flex-shrink: 0 !important;
+}
+
+@media (max-width: 991px) {
+  .sidebar-nav,
+  .mobile-sidebar-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding: 16px 20px !important;
+    width: 100% !important;
+  }
+
+  .nav-item-btn {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    padding: 14px 20px !important;
+    border-radius: 12px !important;
+    font-size: 15px !important;
+    text-align: left !important;
+  }
+}
+
+
+/* ==========================================================================
+   10000% GUARANTEED FIXED STICKY MOBILE DASHBOARD NAVBAR
+   ========================================================================== */
+@media (max-width: 991px) {
+  .top-header,
+  header.top-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 64px !important;
+    z-index: 1000 !important;
+    background: rgba(10, 12, 18, 0.96) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.85) !important;
+    box-sizing: border-box !important;
+  }
+
+  .main-content,
+  .content-body,
+  .dashboard-wrapper {
+    padding-top: 74px !important;
+  }
+
+  .sidebar,
+  #sidebar,
+  .mobile-sidebar-drawer,
+  .sidebar-drawer,
+  .mobile-panel,
+  #mobilePanel {
+    z-index: 999999 !important;
+    position: fixed !important;
+    background: #06070A !important;
+  }
+
+  .sidebar-overlay,
+  .mobile-overlay,
+  #mobileOverlay {
+    z-index: 999998 !important;
+    position: fixed !important;
+  }
+}
+
+
+/* ==========================================================================
+   PERFECT DASHBOARD HEADER & SIDEBAR ALIGNMENT (DESKTOP & MOBILE)
+   ========================================================================== */
+/* Desktop View (width >= 992px) */
+@media (min-width: 992px) {
+  .top-header,
+  header.top-header {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    height: 68px !important;
+    z-index: 10 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 32px !important;
+    background: rgba(10, 12, 18, 0.98) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: none !important;
+  }
+
+  .mobile-burger-btn,
+  .mobile-logo-brand {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  .top-header .page-title,
+  #header-tab-title {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #F8FAFC !important;
+    margin: 0 !important;
+    display: block !important;
+    white-space: nowrap !important;
+  }
+
+  .header-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+  }
+
+  .main-content {
+    padding-top: 0 !important;
+  }
+}
+
+/* Mobile & Tablet View (width <= 991px) */
+@media (max-width: 991px) {
+  .top-header,
+  header.top-header {
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 64px !important;
+    z-index: 1000 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 10px 16px !important;
+    background: rgba(10, 12, 18, 0.96) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .mobile-burger-btn {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .mobile-logo-brand {
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .top-header .page-title,
+  #header-tab-title {
+    display: none !important;
+  }
+
+  .sidebar,
+  #sidebar,
+  .mobile-sidebar-drawer,
+  .sidebar-drawer,
+  .mobile-panel,
+  #mobilePanel {
+    z-index: 999999 !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: #06070A !important;
+  }
+}
+
+
+/* ==========================================================================
+   10000% UNLOCKED MOBILE DASHBOARD SCROLL & PERFECT STICKY HEADER
+   ========================================================================== */
+@media (max-width: 991px) {
+  html,
+  body {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    touch-action: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .dashboard-layout,
+  .dashboard-wrapper,
+  .app-container,
+  .main-content,
+  .content-body,
+  .tab-content,
+  .tab-pane,
+  .tab-pane.active {
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+    display: block !important;
+  }
+
+  .top-header,
+  header.top-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 64px !important;
+    z-index: 1000 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 10px 16px !important;
+    background: rgba(10, 12, 18, 0.96) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.85) !important;
+    box-sizing: border-box !important;
+  }
+
+  .main-content,
+  .content-body {
+    padding-top: 74px !important;
+    padding-bottom: 60px !important;
+  }
+
+  .sidebar,
+  #sidebar,
+  .mobile-sidebar-drawer,
+  .sidebar-drawer,
+  .mobile-panel,
+  #mobilePanel {
+    z-index: 999999 !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: #06070A !important;
+  }
+
+  .sidebar-overlay,
+  .mobile-overlay,
+  #mobileOverlay {
+    z-index: 999998 !important;
+    position: fixed !important;
+  }
+}
+
+
+/* ==========================================================================
+   STRICT DEDICATED TAB ISOLATION (SHOW CONTENTS IN RELATED TABS ONLY)
+   ========================================================================== */
+.tab-pane {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+.tab-pane.active {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+  pointer-events: auto !important;
+}
+
+@media (max-width: 991px) {
+  .tab-pane {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .tab-pane.active {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+    pointer-events: auto !important;
+  }
+}
+
+
+/* ==========================================================================
+   PERFECT MOBILE PODIUM / RANKING CARDS (ZERO VERTICAL TEXT WRAPPING)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .podium-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    margin: 16px 0 24px !important;
+    width: 100% !important;
+  }
+
+  .podium-card {
+    max-width: 100% !important;
+    width: 100% !important;
+    transform: none !important;
+    padding: 16px 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    text-align: left !important;
+    border-radius: 16px !important;
+    gap: 16px !important;
+  }
+
+  .podium-card.gold,
+  .podium-card.silver,
+  .podium-card.bronze {
+    transform: none !important;
+  }
+
+  .podium-avatar {
+    width: 48px !important;
+    height: 48px !important;
+    margin-bottom: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  .podium-card-content,
+  .podium-info {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  .podium-card h3,
+  .podium-card h4,
+  .podium-card .podium-title,
+  .podium-card strong {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    hyphens: none !important;
+    margin: 0 0 4px 0 !important;
+    color: #F8FAFC !important;
+  }
+
+  .podium-card p,
+  .podium-card span,
+  .podium-card .podium-metric,
+  .podium-card div {
+    font-size: 13.5px !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    hyphens: none !important;
+    margin: 0 !important;
+  }
+
+  .podium-card .score-val,
+  .podium-card .podium-score {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    hyphens: none !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Prevent vertical letter wrapping inside podium cards */
+  .podium-card * {
+    word-break: normal !important;
+    hyphens: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   PERFECT MOBILE EMPLOYEE KPI & METRIC CARDS (ZERO TEXT WRAPPING)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .emp-kpi-grid,
+  .kpi-grid,
+  .stats-grid-4,
+  .stats-grid-3 {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  .emp-kpi-card,
+  .kpi-card,
+  .stat-card-mini {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 16px !important;
+    padding: 16px 18px !important;
+    border-radius: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  .emp-kpi-icon {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 12px !important;
+    font-size: 20px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .emp-kpi-info,
+  .emp-kpi-details {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  .emp-kpi-val,
+  .kpi-val {
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    hyphens: none !important;
+    line-height: 1.2 !important;
+    color: #F8FAFC !important;
+  }
+
+  .emp-kpi-val span,
+  .kpi-val span {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #94A3B8 !important;
+  }
+
+  .emp-kpi-lbl,
+  .kpi-lbl {
+    font-size: 13px !important;
+    color: #94A3B8 !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    hyphens: none !important;
+    margin-top: 2px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Prevent vertical letter wrapping inside all KPI cards */
+  .emp-kpi-card *,
+  .kpi-card * {
+    word-break: normal !important;
+    hyphens: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   DESKTOP DASHBOARD TOP HEADER ALIGNMENT (MATCHING REFERENCE PHOTO EXACTLY)
+   ========================================================================== */
+@media (min-width: 992px) {
+  .top-header,
+  header.top-header {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    height: 68px !important;
+    z-index: 10 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 32px 0 0 !important;
+    background: #06070A !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: none !important;
+  }
+
+  .desktop-red-brand-capsule {
+    display: flex !important;
+    align-items: center !important;
+    width: 240px !important;
+    height: 68px !important;
+    background: #06070A !important;
+    padding-left: 28px !important;
+    border-top-right-radius: 34px !important;
+    border-bottom-right-radius: 34px !important;
+    text-decoration: none !important;
+    flex-shrink: 0 !important;
+    box-shadow: 0 4px 20px rgba(185, 28, 28, 0.3) !important;
+  }
+
+  .desktop-red-brand-capsule .brand-img {
+    height: 34px !important;
+    width: auto !important;
+    display: block !important;
+    object-fit: contain !important;
+    filter: none !important;
+  }
+
+  #header-tab-title,
+  .top-header .page-title {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #F8FAFC !important;
+    margin: 0 0 0 20px !important;
+    display: block !important;
+    white-space: nowrap !important;
+  }
+
+  .mobile-burger-btn,
+  .mobile-logo-brand {
+    display: none !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .desktop-red-brand-capsule {
+    display: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   CLEAN SINGLE LOGO DESKTOP DASHBOARD TOP HEADER
+   ========================================================================== */
+@media (min-width: 992px) {
+  .top-header,
+  header.top-header {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    height: 68px !important;
+    z-index: 10 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 32px !important;
+    background: rgba(10, 12, 18, 0.98) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: none !important;
+  }
+
+  .desktop-red-brand-capsule {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    pointer-events: none !important;
+  }
+
+  #header-tab-title,
+  .top-header .page-title {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #F8FAFC !important;
+    margin: 0 !important;
+    display: block !important;
+    white-space: nowrap !important;
+  }
+
+  .mobile-burger-btn,
+  .mobile-logo-brand {
+    display: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   MOVE DASHBOARD HEADER ELEMENTS UP INTO TOP GAP (DESKTOP VIEW ONLY)
+   ========================================================================== */
+@media (min-width: 992px) {
+  .top-header,
+  header.top-header {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    max-height: 60px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 28px !important;
+    padding-right: 28px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    background: rgba(10, 12, 18, 0.98) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: none !important;
+  }
+
+  .top-header > div,
+  .top-header .d-flex,
+  .top-header .header-right {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  #header-tab-title,
+  .top-header .page-title {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #F8FAFC !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+  }
+
+  .user-header-widget,
+  .theme-toggle-btn {
+    display: flex !important;
+    align-items: center !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+
+/* ==========================================================================
+   WEBSITE MATCHING RED BRAND LOGO FOR DASHBOARD PAGE
+   ========================================================================== */
+.sidebar-logo,
+.brand-img,
+.mobile-logo-brand img,
+.sidebar-brand img {
+  filter: none !important;
+  height: 38px !important;
+  width: auto !important;
+  display: inline-block !important;
+  object-fit: contain !important;
+  transition: transform 0.25s ease, filter 0.25s ease !important;
+}
+
+.sidebar-logo:hover,
+.brand-img:hover {
+  filter: drop-shadow(0 0 12px rgba(225, 29, 72, 0.5)) !important;
+  transform: scale(1.02) !important;
+}
+
+
+/* ==========================================================================
+   BLACK SIDEBAR BACKGROUND FOR 100% CRISP STACKLY LOGO VISIBILITY
+   ========================================================================== */
+.sidebar,
+#sidebar,
+.sidebar-header,
+.sidebar-brand,
+.sidebar-top,
+.nav-brand-container {
+  background: #06070A !important;
+  background-color: #06070A !important;
+}
+
+.sidebar-header,
+.sidebar-brand {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 20px 24px !important;
+}
+
+.sidebar-logo,
+.brand-img,
+.sidebar-brand img,
+.mobile-logo-brand img {
+  filter: none !important;
+  height: 38px !important;
+  width: auto !important;
+  display: block !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+
+/* ==========================================================================
+   PERFECT STRAIGHT & EVEN HORIZONTAL ALIGNMENT WITH SIDEBAR STACKLY LOGO
+   ========================================================================== */
+@media (min-width: 992px) {
+  .sidebar-header,
+  .sidebar-brand {
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+    padding: 0 24px !important;
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .sidebar-logo,
+  .sidebar-brand img {
+    height: 36px !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  .top-header,
+  header.top-header {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+    margin: 0 !important;
+    padding: 0 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    background: rgba(10, 12, 18, 0.98) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .top-header > div,
+  .top-header .d-flex {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #header-tab-title,
+  .top-header .page-title {
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    color: #F8FAFC !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+    transform: translateY(-2px) !important;
+  }
+
+  .header-right,
+  .user-header-widget,
+  .theme-toggle-btn {
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: translateY(-2px) !important;
+  }
+}
+
+
+/* ==========================================================================
+   HIGH-CONTRAST VISIBLE SECURITY TOKEN HASH (SHA256)
+   ========================================================================== */
+.font-monospace,
+#prof-security-hash-val,
+.security-hash-val {
+  color: #38BDF8 !important;
+  font-family: monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+  letter-spacing: 0.05em !important;
+  word-break: break-all !important;
+}
+
+</style>
+
+<style id="stackly-zero-leak-nav-style">
+/* ==========================================================================
+   SOLID BLACK NAVBAR + MATCHING BRAND RED COLORS (PERFECT SCROLL LOCK)
+   ========================================================================== */
+.stackly-nav,
+.stackly-nav.scrolled,
+.stackly-nav.is-scrolled {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 99999 !important;
+  background: #000000 !important;
+  background-color: #000000 !important;
+  border-bottom: 1px solid rgba(239, 68, 68, 0.2) !important;
+  padding: 14px 60px !important;
+  margin: 0 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8) !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+}
+
+.stackly-nav .nav-inner,
+.stackly-nav.scrolled .nav-inner,
+.stackly-nav.is-scrolled .nav-inner {
+  pointer-events: auto !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 24px !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+  transform: none !important;
+}
+
+/* Brand / Logo shifted slightly right - Fixed position while scrolling */
+.stackly-nav .brand,
+.stackly-nav.scrolled .brand,
+.stackly-nav.is-scrolled .brand {
+  display: flex !important;
+  align-items: center !important;
+  text-decoration: none !important;
+  margin-left: 16px !important;
+  margin-right: auto !important;
+  flex-shrink: 0 !important;
+  z-index: 100001 !important;
+  transform: none !important;
+}
+
+.stackly-nav .brand-img,
+.stackly-nav.scrolled .brand-img,
+.stackly-nav.is-scrolled .brand-img {
+  height: 38px !important;
+  width: auto !important;
+  display: block !important;
+  object-fit: contain !important;
+}
+
+/* Center Nav Links */
+@media (min-width: 992px) {
+  .stackly-nav .nav-links,
+  .stackly-nav.scrolled .nav-links,
+  .stackly-nav.is-scrolled .nav-links {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    list-style: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+
+  .stackly-nav .nav-links li {
+    display: inline-block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .stackly-nav .nav-links a {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    padding: 8px 18px !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+    white-space: nowrap !important;
+    border-radius: 20px !important;
+  }
+
+  .stackly-nav .nav-links a:hover {
+    color: #EF4444 !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+  }
+
+  .stackly-nav .nav-links a.active {
+    color: #EF4444 !important;
+    font-weight: 600 !important;
+    background: rgba(239, 68, 68, 0.14) !important;
+  }
+
+  /* Right Side Action Buttons: Login (Filled Red) & Register (Outlined Red) */
+  .stackly-nav .nav-actions,
+  .stackly-nav.scrolled .nav-actions,
+  .stackly-nav.is-scrolled .nav-actions {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    gap: 14px !important;
+    margin-left: auto !important;
+    margin-right: 16px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .stackly-nav .btn-login {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #DC2626 !important;
+    color: #FFFFFF !important;
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    padding: 8px 24px !important;
+    border-radius: 50px !important;
+    border: 1.5px solid #DC2626 !important;
+    transition: all 0.25s ease !important;
+    white-space: nowrap !important;
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4) !important;
+    cursor: pointer !important;
+  }
+
+  .stackly-nav .btn-login:hover {
+    background: #EF4444 !important;
+    border-color: #EF4444 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.55) !important;
+  }
+
+  .stackly-nav .btn-stackly,
+  .stackly-nav .btn-outline-s {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    color: #EF4444 !important;
+    font-size: 14.5px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    padding: 8px 22px !important;
+    border-radius: 50px !important;
+    border: 1.5px solid #EF4444 !important;
+    transition: all 0.25s ease !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+  }
+
+  .stackly-nav .btn-stackly:hover,
+  .stackly-nav .btn-outline-s:hover {
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: #FFFFFF !important;
+    border-color: #F87171 !important;
+    transform: translateY(-1px) !important;
+  }
+
+  .stackly-nav .nav-burger {
+    display: none !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .stackly-nav,
+  .stackly-nav.scrolled,
+  .stackly-nav.is-scrolled {
+    padding: 12px 24px !important;
+  }
+
+  .stackly-nav .brand,
+  .stackly-nav.scrolled .brand,
+  .stackly-nav.is-scrolled .brand {
+    margin-left: 0 !important;
+  }
+
+  .stackly-nav .nav-links,
+  .stackly-nav .nav-links *,
+  .stackly-nav .nav-actions,
+  .stackly-nav .nav-actions * {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    top: -99999px !important;
+  }
+
+  .stackly-nav .nav-burger {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Mobile Hamburger Button */
+.stackly-nav .nav-burger,
+.nav-burger,
+#burgerBtn {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  position: relative !important;
+  z-index: 100005 !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 40px !important;
+  height: 40px !important;
+  border: 1.5px solid rgba(239, 68, 68, 0.4) !important;
+  border-radius: 8px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  padding: 0 !important;
+}
+
+.nav-burger span,
+#burgerBtn span {
+  display: block !important;
+  width: 18px !important;
+  height: 2px !important;
+  background: #FFFFFF !important;
+  position: relative !important;
+}
+
+.nav-burger span::before,
+.nav-burger span::after,
+#burgerBtn span::before,
+#burgerBtn span::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  width: 18px !important;
+  height: 2px !important;
+  background: #FFFFFF !important;
+  transition: transform 0.3s ease !important;
+}
+
+.nav-burger span::before,
+#burgerBtn span::before {
+  top: -6px !important;
+}
+
+.nav-burger span::after,
+#burgerBtn span::after {
+  top: 6px !important;
+}
+
+/* Hide Floating Up Arrow Button Completely */
+.to-top,
+.to-top.is-visible,
+div.to-top,
+a.to-top,
+button.to-top {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+</style>
+
+
+<script id="stackly-smooth-mobile-menu-js">
+function ensureMobileMenuDOM() {
+  var panel = document.getElementById("mobilePanel");
+  var overlay = document.getElementById("mobileOverlay");
+  if (!overlay) {
+    overlay = document.createElement("div");
+    overlay.className = "mobile-overlay";
+    overlay.id = "mobileOverlay";
+    overlay.onclick = closeMobileMenu;
+    document.body.appendChild(overlay);
+  }
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.className = "mobile-panel";
+    panel.id = "mobilePanel";
+    panel.innerHTML = `
+      <div class="mobile-panel-header" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:28px;">
+        <a href="index.html" class="brand"><img src="logo.webp" alt="Stackly Logo" class="brand-img" style="height:36px; width:auto;"></a>
+        <button class="mobile-close-btn" id="mobileCloseBtn" onclick="closeMobileMenu()" aria-label="Close Menu" style="background:transparent; border:none; color:#FFFFFF; font-size:24px; cursor:pointer;">✕</button>
+      </div>
+      <div class="mobile-menu-links">
+        <a href="index.html"><span>Home</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="services-partners.html"><span>Services &amp; Partners</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="about.html"><span>About</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="blog.html"><span>Blog</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="contact.html"><span>Contact</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="login.html"><span>Login</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="register.html" class="mobile-nav-register"><span>Register Account →</span></a>
+      </div>
+    `;
+    document.body.appendChild(panel);
+  }
+  return { panel: panel, overlay: overlay };
+}
+
+function openMobileMenu(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  var dom = ensureMobileMenuDOM();
+  var panel = dom.panel;
+  var overlay = dom.overlay;
+  var burger = document.getElementById("burgerBtn") || document.querySelector(".nav-burger");
+  if (panel) panel.classList.add("is-open");
+  if (overlay) overlay.classList.add("is-open");
+  if (burger) burger.classList.add("is-active");
+  document.body.classList.add("menu-open");
+}
+
+function closeMobileMenu(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  var panel = document.getElementById("mobilePanel");
+  var overlay = document.getElementById("mobileOverlay");
+  var burger = document.getElementById("burgerBtn") || document.querySelector(".nav-burger");
+  if (panel) panel.classList.remove("is-open");
+  if (overlay) overlay.classList.remove("is-open");
+  if (burger) burger.classList.remove("is-active");
+  document.body.classList.remove("menu-open");
+}
+
+function toggleMobileMenu(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  ensureMobileMenuDOM();
+  var panel = document.getElementById("mobilePanel");
+  if (panel && panel.classList.contains("is-open")) {
+    closeMobileMenu(e);
+  } else {
+    openMobileMenu(e);
+  }
+}
+</script>
+
+
+<script id="stackly-dashboard-profile-val-js">
+function saveProfileForm(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  
+  var nameInput = document.getElementById("prof-input-name") || document.querySelector("input[id*='name']");
+  var emailInput = document.getElementById("prof-input-email") || document.querySelector("input[type='email']");
+  
+  var nameVal = nameInput ? nameInput.value.trim() : "";
+  var emailVal = emailInput ? emailInput.value.trim().toLowerCase() : "";
+
+  // 1. Name validation: No numbers (0-9), at least 2 chars
+  var hasNumbers = /\d/.test(nameVal);
+  var isNameValid = nameVal.length >= 2 && !hasNumbers;
+
+  // 2. Email validation: Must end strictly with .com
+  var isEmailValid = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$/.test(emailVal);
+
+  if (!isNameValid) {
+    if (nameInput) {
+      nameInput.style.setProperty("border", "2px solid #EF4444", "important");
+      nameInput.focus();
+    }
+    alert("Validation Error: Full Name cannot contain numeric digits (0-9) and must be at least 2 characters.");
+    return false;
+  } else if (nameInput) {
+    nameInput.style.setProperty("border", "1px solid rgba(255, 255, 255, 0.15)", "important");
+  }
+
+  if (!isEmailValid) {
+    if (emailInput) {
+      emailInput.style.setProperty("border", "2px solid #EF4444", "important");
+      emailInput.focus();
+    }
+    alert("Validation Error: Work Email must be a valid email address ending with .com (e.g. user@domain.com).");
+    return false;
+  } else if (emailInput) {
+    emailInput.style.setProperty("border", "1px solid rgba(255, 255, 255, 0.15)", "important");
+  }
+
+  // ONLY AFTER ENTERED CORRECT CREDENTIALS GO TO 404 PAGE!
+  window.location.href = "404.html?from=dashboard.html&src=profile_saved";
+  return false;
+}
+
+// Attach real-time number filtering on input fields
+document.addEventListener("DOMContentLoaded", function() {
+  var nameInput = document.getElementById("prof-input-name");
+  if (nameInput) {
+    nameInput.addEventListener("input", function() {
+      this.value = this.value.replace(/[0-9]/g, '');
+    });
+  }
+});
+</script>
+
+
+<script id="stackly-dashboard-tab-restore-js">
+document.addEventListener("DOMContentLoaded", function() {
+  var params = new URLSearchParams(window.location.search);
+  var urlTab = params.get("tab");
+  var savedTab = urlTab || sessionStorage.getItem("stackly_dashboard_tab") || "dashboard";
+  
+  var targetBtn = document.querySelector(".nav-item-btn[onclick*='" + savedTab + "']");
+  if (targetBtn) {
+    switchTab(savedTab, targetBtn);
+  }
+});
+</script>
+
+
+<script id="stackly-404-tab-redirect-js">
+function redirectTo404(event, srcName) {
+  if (event && event.preventDefault) event.preventDefault();
+  var currentTab = sessionStorage.getItem("stackly_dashboard_tab") || "dashboard";
+  var targetUrl = "404.html?from=dashboard.html&tab=" + encodeURIComponent(currentTab);
+  if (srcName) targetUrl += "&src=" + encodeURIComponent(srcName);
+  window.location.href = targetUrl;
+  return false;
+}
+</script>
+
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- ==========================================================================
+       SIDEBAR NAVIGATION (Sahara Curved Top Red Header + Stackly Branding)
+       ========================================================================== -->
+  <aside class="sidebar" id="sidebar">
+    <!-- Red Header Patch -->
+    <div class="sidebar-header" style="justify-content:space-between;">
+      <div class="d-flex align-items-center gap-2">
+        <a href="index.html" title="Stackly Home" style="display:inline-flex; align-items:center; text-decoration:none; cursor:pointer;">
+          <img src="logo.webp" alt="Stackly Logo" class="sidebar-logo" style="cursor:pointer !important;">
+        </a>
+      </div>
+      <button class="sidebar-close-btn d-lg-none" onclick="toggleMobileSidebar()" aria-label="Close Navigation" style="background:rgba(255,255,255,0.2); border:none; color:#FFFFFF; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; cursor:pointer;">✕</button>
+    </div>
+
+    <!-- Navigation List -->
+    <nav class="sidebar-nav">
+      <button class="nav-item-btn active" onclick="switchTab('dashboard', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span id="nav-label-dashboard">Dashboard</span>
+      </button>
+
+      <button class="nav-item-btn" onclick="switchTab('profile', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span id="nav-label-profile">Profile</span>
+      </button>
+
+      <button class="nav-item-btn" onclick="switchTab('skills', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span id="nav-label-skills">Skills</span>
+      </button>
+
+      <button class="nav-item-btn" onclick="switchTab('ratings', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span id="nav-label-ratings">Ratings</span>
+      </button>
+
+      <button class="nav-item-btn" onclick="switchTab('requests', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span id="nav-label-requests">Requests</span>
+        <span class="badge-count" id="sidebar-req-badge">36</span>
+      </button>
+
+      <button class="nav-item-btn" onclick="switchTab('leaderboard', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+        <span id="nav-label-leaderboard">Leaderboard</span>
+      </button>
+    </nav>
+
+    <!-- Logout Action -->
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="handleLogout()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================== -->
+  <main class="main-wrapper">
+    <!-- Top Sticky Header -->
+    <header class="top-header">
+        <div class="d-flex align-items-center">
+          
+          <button class="mobile-burger-btn" onclick="toggleMobileSidebar()" aria-label="Toggle Navigation" title="Open Navigation Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <a href="index.html" class="mobile-logo-brand d-lg-none me-1" title="Stackly Home">
+            <img src="logo.webp" alt="Stackly Logo" class="brand-img" style="height:32px; width:auto; display:block; object-fit:contain;">
+          </a>
+          <h1 class="page-title" id="header-tab-title">Dashboard</h1>
+        </div>
+
+        <div class="header-right">
+          <!-- Dark/Light Theme Switcher -->
+          <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+            <svg id="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+
+          <!-- User Greeting & Avatar -->
+          <div class="user-header-widget">
+            <div class="user-welcome-text d-none d-sm-block">
+              Welcome back, <span class="user-name-highlight" id="user-display-name"></span>
+            </div>
+            <div class="user-avatar-wrap" onclick="switchTab('profile', document.querySelectorAll('.nav-item-btn')[1])">
+              <img src="asset_a0e2ff8a.webp" alt="User Avatar" id="header-avatar-img">
+            </div>
+          </div>
+        </div>
+      </header>
+
+    <!-- Body Views (SPA Tabs) -->
+    <div class="content-body">
+
+      <!-- ==========================================================================
+           TAB 1: DASHBOARD
+           ========================================================================== -->
+      <section id="tab-dashboard" class="tab-pane active">
+
+        <!-- EMPLOYEE ROLE VIEW CONTAINER -->
+        <div id="view-employee-dashboard">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+              <div class="emp-kpi-card">
+                <div class="emp-kpi-icon">⏱️</div>
+                <div>
+                  <div class="emp-kpi-val">38.5<span style="font-size:14px; font-weight:500;">/40h</span></div>
+                  <div class="emp-kpi-lbl">Hours Logged This Week</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+              <div class="emp-kpi-card">
+                <div class="emp-kpi-icon">🎯</div>
+                <div>
+                  <div class="emp-kpi-val">12<span style="font-size:14px; font-weight:500;">/14</span></div>
+                  <div class="emp-kpi-lbl">Tasks Completed Today</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+              <div class="emp-kpi-card">
+                <div class="emp-kpi-icon">⚡</div>
+                <div>
+                  <div class="emp-kpi-val">1.4h</div>
+                  <div class="emp-kpi-lbl">Avg Resolution Speed</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+              <div class="emp-kpi-card">
+                <div class="emp-kpi-icon">🏆</div>
+                <div>
+                  <div class="emp-kpi-val">1,250</div>
+                  <div class="emp-kpi-lbl">Performance Score Pts</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HERO EMPLOYEE SCORE CARD -->
+          <div class="hero-points-card">
+            <div class="hero-left-group">
+              <div class="gauge-circle-container">
+                <svg viewBox="0 0 100 100">
+                  <circle class="gauge-bg-ring" cx="50" cy="50" r="45"/>
+                  <circle class="gauge-progress-ring" id="hero-gauge-ring" cx="50" cy="50" r="45" stroke="url(#ringGradient)"/>
+                  <defs>
+                    <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#EF4444" />
+                      <stop offset="40%" stop-color="#F59E0B" />
+                      <stop offset="70%" stop-color="#06B6D4" />
+                      <stop offset="100%" stop-color="#8B5CF6" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="avatar-inside-gauge">
+                  <img src="asset_a0e2ff8a.webp" alt="Avatar">
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center gap-3">
+                <span class="big-points-number" id="hero-counter-num">86</span>
+                <div class="hero-text-block">
+                  <h3>Your Personal Skill & Performance Score</h3>
+                  <p>Great job! You are ranked in the top 5% of your team this month.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-rating-box">
+              <div class="rating-sub-label">My Overall Rating</div>
+              <div class="rating-big-value">4.8</div>
+              <div class="stars-row">★★★★★</div>
+            </div>
+          </div>
+
+          <!-- MIDDLE ROW: EMPLOYEE SKILLS & WORK ORDERS -->
+          <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+              <div class="dashboard-card h-100">
+                <div class="card-header-flex">
+                  <h4 class="card-title-text">My Technical Skill Proficiency</h4>
+                  <a href="404.html" class="see-more-link">View Matrix →</a>
+                </div>
+
+                <div class="skills-card-inner">
+                  <div class="skills-mini-gauge">
+                    <svg viewBox="0 0 100 100">
+                      <circle class="gauge-bg-ring" cx="50" cy="50" r="42"/>
+                      <circle class="gauge-progress-ring" id="skills-mini-ring" cx="50" cy="50" r="42" stroke="url(#ringGradient)"/>
+                    </svg>
+                    <div class="gauge-center-text">
+                      <div class="gauge-center-num" id="mini-skills-points">86</div>
+                      <div class="gauge-center-sub">Points</div>
+                    </div>
+                  </div>
+
+                  <div class="skills-list">
+                    <div class="skill-bar-row">
+                      <span class="skill-color-dot" style="background: var(--color-prog);"></span>
+                      <span class="skill-name-text">Programming</span>
+                      <div class="skill-track-outer"><div class="skill-track-fill" style="background: var(--color-prog);" data-pct="85"></div></div>
+                      <span class="skill-pct-label">85%</span>
+                    </div>
+
+                    <div class="skill-bar-row">
+                      <span class="skill-color-dot" style="background: var(--color-design);"></span>
+                      <span class="skill-name-text">UI/UX Design</span>
+                      <div class="skill-track-outer"><div class="skill-track-fill" style="background: var(--color-design);" data-pct="70"></div></div>
+                      <span class="skill-pct-label">70%</span>
+                    </div>
+
+                    <div class="skill-bar-row">
+                      <span class="skill-color-dot" style="background: var(--color-edit);"></span>
+                      <span class="skill-name-text">Video Editing</span>
+                      <div class="skill-track-outer"><div class="skill-track-fill" style="background: var(--color-edit);" data-pct="80"></div></div>
+                      <span class="skill-pct-label">80%</span>
+                    </div>
+
+                    <div class="skill-bar-row">
+                      <span class="skill-color-dot" style="background: var(--color-mktg);"></span>
+                      <span class="skill-name-text">Marketing Ops</span>
+                      <div class="skill-track-outer"><div class="skill-track-fill" style="background: var(--color-mktg);" data-pct="65"></div></div>
+                      <span class="skill-pct-label">65%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="dashboard-card h-100">
+                <div class="card-header-flex">
+                  <h4 class="card-title-text">My Completed Tasks & Feedback</h4>
+                  <a href="404.html" class="see-more-link">See All →</a>
+                </div>
+
+                <div class="ratings-card-inner">
+                  <div class="ratings-summary-col">
+                    <div class="rating-headline-score">4.8<span>/5</span></div>
+                    <div class="stars-row" style="justify-content: flex-start; margin-top: 4px;">★★★★★</div>
+                    <div class="completed-req-badge">
+                      <strong>164</strong> Completed Tasks
+                    </div>
+                  </div>
+
+                  <div class="requests-mini-feed">
+                    <div class="request-item-mini">
+                      <img src="asset_2a6a5e65.webp" alt="Client" class="mini-item-avatar">
+                      <div class="mini-item-info">
+                        <div class="mini-item-title">Design UI/UX for X Company</div>
+                        <div class="mini-item-author">Reviewed By Team Manager</div>
+                      </div>
+                      <div class="mini-item-rating">★ 4.8</div>
+                    </div>
+
+                    <div class="request-item-mini">
+                      <img src="asset_4596dc1b.webp" alt="Client" class="mini-item-avatar">
+                      <div class="mini-item-info">
+                        <div class="mini-item-title">Developing Mobile App API</div>
+                        <div class="mini-item-author">Reviewed By Tech Lead</div>
+                      </div>
+                      <div class="mini-item-rating">★ 4.5</div>
+                    </div>
+
+                    <div class="request-item-mini">
+                      <img src="asset_616e0210.webp" alt="Client" class="mini-item-avatar">
+                      <div class="mini-item-info">
+                        <div class="mini-item-title">Editing Video Assets</div>
+                        <div class="mini-item-author">Reviewed By Project Lead</div>
+                      </div>
+                      <div class="mini-item-rating">★ 4.2</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EMPLOYEE RECOMMENDED LEARNING -->
+          <div class="recommended-section">
+            <div class="section-head-flex">
+              <div class="sec-title-with-icon">
+                <span>Recommended Skill Courses for You</span>
+              </div>
+            </div>
+
+            <div class="recommended-grid" id="recommended-grid-box">
+              <div class="recommend-card" onclick="window.location.href='404.html'" style="cursor:pointer;">
+                <div class="recommend-icon-box">⚙️</div>
+                <div class="recommend-info">
+                  <div class="recommend-cat">Accounting</div>
+                  <div class="recommend-title">Learn Skill</div>
+                  <a href="404.html" class="learn-action-btn" style="text-decoration:none;">Explore Module →</a>
+                </div>
+              </div>
+
+              <div class="recommend-card" onclick="window.location.href='404.html'" style="cursor:pointer;">
+                <div class="recommend-icon-box">✍️</div>
+                <div class="recommend-info">
+                  <div class="recommend-cat">Copywriting</div>
+                  <div class="recommend-title">Learn Skill</div>
+                  <a href="404.html" class="learn-action-btn" style="text-decoration:none;">Explore Module →</a>
+                </div>
+              </div>
+
+              <div class="recommend-card" onclick="window.location.href='404.html'" style="cursor:pointer;">
+                <div class="recommend-icon-box">💰</div>
+                <div class="recommend-info">
+                  <div class="recommend-cat">Finance</div>
+                  <div class="recommend-title">Learn Skill</div>
+                  <a href="404.html" class="learn-action-btn" style="text-decoration:none;">Explore Module →</a>
+                </div>
+              </div>
+
+              <div class="recommend-card" onclick="window.location.href='404.html'" style="cursor:pointer;">
+                <div class="recommend-icon-box">🤖</div>
+                <div class="recommend-info">
+                  <div class="recommend-cat">AI Systems</div>
+                  <div class="recommend-title">Learn Skill</div>
+                  <a href="404.html" class="learn-action-btn" style="text-decoration:none;">Explore Module →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- BRAND NEW ADMIN DASHBOARD VIEW -->
+        <div id="view-admin-dashboard" style="display: none;">
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-navy">
+                <div>
+                  <div class="banner-lbl-title">Total Orders</div>
+                  <div class="banner-subtext">Last year expenses</div>
+                </div>
+                <div class="banner-val-number">1896</div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-cyan">
+                <div>
+                  <div class="banner-lbl-title">Clients</div>
+                  <div class="banner-subtext">Total Clients Profit</div>
+                </div>
+                <div class="banner-val-number">$ 568</div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-emerald">
+                <div>
+                  <div class="banner-lbl-title">Followers</div>
+                  <div class="banner-subtext">People Interested</div>
+                </div>
+                <div class="banner-val-number">46%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+              <div class="admin-card-panel">
+                <div class="admin-panel-head">
+                  <h4 class="admin-panel-title">Sales Report</h4>
+                  <div class="panel-tabs-group">
+                    <a href="404.html" class="panel-tab-btn active" style="text-decoration:none; display:inline-block;">Last</a>
+                    <a href="404.html" class="panel-tab-btn" style="text-decoration:none; display:inline-block;">Current</a>
+                  </div>
+                </div>
+
+                <div class="chart-legend-row">
+                  <div class="legend-item"><span class="legend-chip" style="background:#EF4444;"></span> Dataset 1</div>
+                  <div class="legend-item"><span class="legend-chip" style="background:#3B82F6;"></span> Dataset 2</div>
+                  <div class="legend-item"><span class="legend-chip" style="background:#10B981;"></span> Dataset 3</div>
+                </div>
+
+                <div class="bar-chart-container">
+                  <div class="bar-chart-col"><div class="bars-group-flex"><div class="single-bar bar-dataset-1" style="height: 45%;"></div><div class="single-bar bar-dataset-2" style="height: 10%;"></div><div class="single-bar bar-dataset-3" style="height: 50%;"></div></div><span class="bar-month-lbl">January</span></div>
+                  <div class="bar-chart-col"><div class="bars-group-flex"><div class="single-bar bar-dataset-1" style="height: 50%;"></div><div class="single-bar bar-dataset-2" style="height: 76%;"></div><div class="single-bar bar-dataset-3" style="height: 28%;"></div></div><span class="bar-month-lbl">February</span></div>
+                  <div class="bar-chart-col"><div class="bars-group-flex"><div class="single-bar bar-dataset-1" style="height: 12%;"></div><div class="single-bar bar-dataset-2" style="height: 78%;"></div><div class="single-bar bar-dataset-3" style="height: 62%;"></div></div><span class="bar-month-lbl">March</span></div>
+                  <div class="bar-chart-col"><div class="bars-group-flex"><div class="single-bar bar-dataset-1" style="height: 92%;"></div><div class="single-bar bar-dataset-2" style="height: 8%;"></div><div class="single-bar bar-dataset-3" style="height: 54%;"></div></div><span class="bar-month-lbl">April</span></div>
+                  <div class="bar-chart-col"><div class="bars-group-flex"><div class="single-bar bar-dataset-1" style="height: 6%;"></div><div class="single-bar bar-dataset-2" style="height: 60%;"></div><div class="single-bar bar-dataset-3" style="height: 89%;"></div></div><span class="bar-month-lbl">May</span></div>
+                  <div class="bar-chart-col"><div class="bars-group-flex"><div class="single-bar bar-dataset-1" style="height: 48%;"></div><div class="single-bar bar-dataset-2" style="height: 49%;"></div><div class="single-bar bar-dataset-3" style="height: 10%;"></div></div><span class="bar-month-lbl">June</span></div>
+                  <div class="bar-chart-col"><div class="bars-group-flex"><div class="single-bar bar-dataset-1" style="height: 75%;"></div><div class="single-bar bar-dataset-2" style="height: 88%;"></div><div class="single-bar bar-dataset-3" style="height: 58%;"></div></div><span class="bar-month-lbl">July</span></div>
+                </div>
+
+                <div class="mt-4">
+                  <div class="top-authors-title">Top Authors</div>
+                  <div class="author-item-row"><div class="author-left-info"><img src="asset_2a6a5e65.webp" alt="Ella" class="author-avatar-img"><div><div class="author-name">Ella-Rose Henry</div><div class="author-role">Web Developer</div></div></div><div class="author-right-val">$ 129 <span class="trend-arrow-down">🔻</span></div></div>
+                  <div class="author-item-row"><div class="author-left-info"><img src="asset_4596dc1b.webp" alt="Ruben" class="author-avatar-img"><div><div class="author-name">Ruben Tillman</div><div class="author-role">UI Designer</div></div></div><div class="author-right-val">$ 54 <span class="trend-arrow-up">🔺</span></div></div>
+                  <div class="author-item-row"><div class="author-left-info"><img src="asset_616e0210.webp" alt="Vinnie" class="author-avatar-img"><div><div class="author-name">Vinnie Wageroff</div><div class="author-role">Java Programmer</div></div></div><div class="author-right-val">$ 429 <span class="trend-arrow-neutral">🟡</span></div></div>
+                  <div class="author-item-row"><div class="author-left-info"><img src="asset_a0e2ff8a.webp" alt="Jason" class="author-avatar-img"><div><div class="author-name" id="author-user-name">Jason Stackly</div><div class="author-role">Systems Architect</div></div></div><div class="author-right-val">$ 980 <span class="trend-arrow-up">🔺</span></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="admin-card-panel">
+                <div class="admin-panel-head">
+                  <h4 class="admin-panel-title">Bandwidth Reports</h4>
+                  <div class="panel-tabs-group">
+                    <a href="404.html" class="panel-tab-btn active" style="text-decoration:none; display:inline-block;">Tab 1</a>
+                    <a href="404.html" class="panel-tab-btn" style="text-decoration:none; display:inline-block;">Tab 2</a>
+                  </div>
+                </div>
+
+                <div class="wave-chart-container">
+                  <svg viewBox="0 0 500 180" preserveAspectRatio="none">
+                    <path class="wave-line-blue" d="M 0,30 C 70,180 130,170 200,100 C 270,10 330,170 400,160 C 450,120 480,40 500,60" />
+                    <path class="wave-line-red" d="M 0,100 C 70,60 130,70 200,160 C 270,70 330,60 400,160 C 450,110 480,70 500,40" />
+                  </svg>
+                </div>
+
+                <div class="bandwidth-subtext-alert">
+                  ⚡ 17.5% Increased server resources
+                </div>
+
+                <div class="progress-grid-2x2">
+                  <div class="grid-prog-item"><div class="prog-item-top"><span class="prog-pct-big" style="color:#EF4444;">63%</span><span class="prog-lbl-name">Generated Leads</span></div><div class="prog-bar-track"><div class="prog-bar-fill" style="background:#EF4444; width:63%;"></div></div></div>
+                  <div class="grid-prog-item"><div class="prog-item-top"><span class="prog-pct-big" style="color:#10B981;">32%</span><span class="prog-lbl-name">Submitted Tickets</span></div><div class="prog-bar-track"><div class="prog-bar-fill" style="background:#10B981; width:32%;"></div></div></div>
+                  <div class="grid-prog-item"><div class="prog-item-top"><span class="prog-pct-big" style="color:#3B82F6;">71%</span><span class="prog-lbl-name">Server Allocation</span></div><div class="prog-bar-track"><div class="prog-bar-fill" style="background:#3B82F6; width:71%;"></div></div></div>
+                  <div class="grid-prog-item"><div class="prog-item-top"><span class="prog-pct-big" style="color:#F59E0B;">41%</span><span class="prog-lbl-name">Generated Leads</span></div><div class="prog-bar-track"><div class="prog-bar-fill" style="background:#F59E0B; width:41%;"></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ==========================================================================
+           TAB 2: PROFILE
+           ========================================================================== -->
+      <section id="tab-profile" class="tab-pane">
+        <!-- Employee Profile View -->
+        <div id="view-employee-profile" class="dashboard-card">
+          <div class="profile-card-header">
+            <img src="asset_a0e2ff8a.webp" alt="User Photo" class="profile-avatar-large">
+            <div>
+              <h3 class="m-0 fw-bold" id="profile-display-name">Jason Stackly</h3>
+              <p class="text-muted m-0">Senior Systems & Micro-Animations Specialist</p>
+              <span class="badge bg-danger mt-2">EMPLOYEE WORKSTATION</span>
+            </div>
+          </div>
+
+          <form onsubmit="saveProfileForm(event)">
+            <div class="profile-details-grid">
+              <div class="form-group-item"><label>Full Name</label><input type="text" id="prof-input-name" value="Jason Stackly" oninput="this.value=this.value.replace(/[0-9]/g,'')" pattern="^[a-zA-Z\s'-]+$" title="Name cannot contain numeric digits (0-9)"></div>
+              <div class="form-group-item"><label>Work Email</label><input type="email" id="prof-input-email" value="jason@stackly.com" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[cC][oO][mM]$" title="Work Email must end with .com (e.g. user@domain.com)"></div>
+              <div class="form-group-item"><label>Team / Department</label><input type="text" value="Engineering & Systems"></div>
+              <div class="form-group-item"><label>Employee ID</label><input type="text" value="STK-94021" disabled style="opacity: 0.7;"></div>
+              <div class="form-group-item" style="grid-column: 1 / -1;"><label>Professional Bio</label><textarea rows="3">Specializing in high-throughput cloud infrastructure, systems automation, and user interface micro-animations.</textarea></div>
+            </div>
+            <div class="mt-4 text-end"><button  type="submit" class="btn-primary-stackly">Save Profile Changes ✓</button></div>
+          </form>
+        </div>
+
+        <!-- Admin Profile View -->
+        <div id="view-admin-profile" style="display: none;">
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-navy">
+                <div>
+                  <div class="banner-lbl-title">Security Level</div>
+                  <div class="banner-subtext">Root System Access</div>
+                </div>
+                <div class="banner-val-number">LEVEL 5</div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-cyan">
+                <div>
+                  <div class="banner-lbl-title">Active Sessions</div>
+                  <div class="banner-subtext">Enforced Hardware Keys</div>
+                </div>
+                <div class="banner-val-number">18 Hubs</div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-emerald">
+                <div>
+                  <div class="banner-lbl-title">System Health</div>
+                  <div class="banner-subtext">MFA Auth Rate</div>
+                </div>
+                <div class="banner-val-number">100%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+              <div class="admin-card-panel">
+                <div class="admin-panel-head">
+                  <h4 class="admin-panel-title">Executive Profile Credentials</h4>
+                  <span class="badge bg-danger">LEVEL 5 ROOT</span>
+                </div>
+                <div class="d-flex align-items-center gap-3 mb-4">
+                  <img src="asset_2f1434e2.webp" alt="Admin" style="width:70px; height:70px; border-radius:50%; object-fit:cover; border:3px solid #3B82F6;">
+                  <div>
+                    <h5 class="fw-bold m-0" id="profile-admin-name">Jason Stackly</h5>
+                    <div class="small" style="color: var(--text-muted);">Chief Systems Architect & Executive Admin</div>
+                    <div class="text-primary font-monospace mt-1" style="font-size:12px;">executive-admin@stackly.com</div>
+                  </div>
+                </div>
+                <div class="p-3 bg-light rounded border">
+                  <div class="text-muted small mb-1">SECURITY TOKEN HASH</div>
+                  <div class="font-monospace fw-bold" id="prof-security-hash-val" style="font-size:14px !important; color:#38BDF8 !important; letter-spacing:0.05em !important; display:block !important; opacity:1 !important; visibility:visible !important; word-break:break-all !important;">SHA256: 9402-STK-X92-ROOT-AUTH-PROD</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="admin-card-panel">
+                <div class="admin-panel-head">
+                  <h4 class="admin-panel-title">System Privilege Telemetry</h4>
+                  <span class="badge bg-success">ACTIVE CONTROL</span>
+                </div>
+                <div class="progress-grid-2x2">
+                  <div class="grid-prog-item">
+                    <div class="prog-item-top"><span class="prog-pct-big" style="color:#EF4444;">100%</span><span class="prog-lbl-name">Root Authorization</span></div>
+                    <div class="prog-bar-track"><div class="prog-bar-fill" style="background:#EF4444; width:100%;"></div></div>
+                  </div>
+                  <div class="grid-prog-item">
+                    <div class="prog-item-top"><span class="prog-pct-big" style="color:#10B981;">95%</span><span class="prog-lbl-name">Budget Expenditure ($500K)</span></div>
+                    <div class="prog-bar-track"><div class="prog-bar-fill" style="background:#10B981; width:95%;"></div></div>
+                  </div>
+                  <div class="grid-prog-item">
+                    <div class="prog-item-top"><span class="prog-pct-big" style="color:#3B82F6;">98%</span><span class="prog-lbl-name">ISO-27001 Security Audit</span></div>
+                    <div class="prog-bar-track"><div class="prog-bar-fill" style="background:#3B82F6; width:98%;"></div></div>
+                  </div>
+                  <div class="grid-prog-item">
+                    <div class="prog-item-top"><span class="prog-pct-big" style="color:#F59E0B;">92%</span><span class="prog-lbl-name">Global Offboarding Access</span></div>
+                    <div class="prog-bar-track"><div class="prog-bar-fill" style="background:#F59E0B; width:92%;"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==========================================================================
+           TAB 3: SKILLS
+           ========================================================================== -->
+      <section id="tab-skills" class="tab-pane">
+        <!-- Employee Skills View -->
+        <div id="view-employee-skills" class="dashboard-card">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h4 class="card-title-text m-0">My Personal Skills & Certifications</h4>
+              <p class="text-muted small m-0">Track your verified skills and request new endorsements from team leads.</p>
+            </div>
+            <a href="404.html" class="btn-primary-stackly" style="text-decoration:none;">+ Request Skill Endorsement</a>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="p-3 bg-light rounded border">
+                <div class="d-flex justify-content-between mb-2"><strong>Full-Stack System Programming</strong><span class="fw-bold text-danger">85%</span></div>
+                <div class="skill-track-outer"><div class="skill-track-fill" style="background: var(--signal-red); width: 85%;"></div></div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 bg-light rounded border">
+                <div class="d-flex justify-content-between mb-2"><strong>UI/UX Design Systems</strong><span class="fw-bold text-warning">70%</span></div>
+                <div class="skill-track-outer"><div class="skill-track-fill" style="background: var(--color-design); width: 70%;"></div></div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 bg-light rounded border">
+                <div class="d-flex justify-content-between mb-2"><strong>Video Assets Editing</strong><span class="fw-bold text-info">80%</span></div>
+                <div class="skill-track-outer"><div class="skill-track-fill" style="background: var(--color-edit); width: 80%;"></div></div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 bg-light rounded border">
+                <div class="d-flex justify-content-between mb-2"><strong>Digital Marketing Ops</strong><span class="fw-bold text-primary">65%</span></div>
+                <div class="skill-track-outer"><div class="skill-track-fill" style="background: var(--color-mktg); width: 65%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Skills View -->
+        <div id="view-admin-skills" style="display: none;">
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-navy">
+                <div>
+                  <div class="banner-lbl-title">Total Skills</div>
+                  <div class="banner-subtext">Taxonomy Modules</div>
+                </div>
+                <div class="banner-val-number">248</div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-cyan">
+                <div>
+                  <div class="banner-lbl-title">Skill Proficiency</div>
+                  <div class="banner-subtext">Enterprise Average</div>
+                </div>
+                <div class="banner-val-number">94.2%</div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-emerald">
+                <div>
+                  <div class="banner-lbl-title">Verified Badges</div>
+                  <div class="banner-subtext">Employee Credentials</div>
+                </div>
+                <div class="banner-val-number">1,280</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+              <div class="admin-card-panel">
+                <div class="admin-panel-head">
+                  <h4 class="admin-panel-title">Department Competency Matrix</h4>
+                  <a href="404.html" class="btn btn-sm btn-outline-primary fw-bold" style="text-decoration:none;">+ Add Category</a>
+                </div>
+                <div class="d-flex flex-column gap-3">
+                  <div>
+                    <div class="d-flex justify-content-between mb-1"><strong>Distributed Systems & Microservices (142 Personnel)</strong><span class="text-danger fw-bold">96%</span></div>
+                    <div class="prog-bar-track"><div class="prog-bar-fill" style="background:#EF4444; width:96%;"></div></div>
+                  </div>
+                  <div>
+                    <div class="d-flex justify-content-between mb-1"><strong>Cloud DevOps & Infrastructure Automation (98 Personnel)</strong><span class="text-warning fw-bold">92%</span></div>
+                    <div class="prog-bar-track"><div class="prog-bar-fill" style="background:#F59E0B; width:92%;"></div></div>
+                  </div>
+                  <div>
+                    <div class="d-flex justify-content-between mb-1"><strong>UI/UX Design Systems & Micro-Animations (64 Personnel)</strong><span class="text-primary fw-bold">94%</span></div>
+                    <div class="prog-bar-track"><div class="prog-bar-fill" style="background:#3B82F6; width:94%;"></div></div>
+                  </div>
+                  <div>
+                    <div class="d-flex justify-content-between mb-1"><strong>Cybersecurity Compliance & Governance (42 Personnel)</strong><span class="text-success fw-bold">98%</span></div>
+                    <div class="prog-bar-track"><div class="prog-bar-fill" style="background:#10B981; width:98%;"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="admin-card-panel">
+                <div class="admin-panel-head">
+                  <h4 class="admin-panel-title">Skill Certification Queue</h4>
+                  <span class="badge bg-danger">12 Pending</span>
+                </div>
+                <div class="d-flex flex-column gap-3">
+                  <div class="p-3 bg-light rounded border d-flex align-items-center justify-content-between">
+                    <div><strong>Kubernetes Architect Badge</strong><div class="text-muted small">Requested by Sarah Jenkins</div></div>
+                    <button class="btn btn-sm btn-success fw-bold" onclick="window.location.href='404.html?from=dashboard.html'">Approve ✓</button>
+                  </div>
+                  <div class="p-3 bg-light rounded border d-flex align-items-center justify-content-between">
+                    <div><strong>AI Systems Engineering</strong><div class="text-muted small">Requested by Alex Rivera</div></div>
+                    <button class="btn btn-sm btn-success fw-bold" onclick="window.location.href='404.html?from=dashboard.html'">Approve ✓</button>
+                  </div>
+                  <div class="p-3 bg-light rounded border d-flex align-items-center justify-content-between">
+                    <div><strong>ISO-27001 Auditor Badge</strong><div class="text-muted small">Requested by Marcus Vance</div></div>
+                    <button class="btn btn-sm btn-success fw-bold" onclick="window.location.href='404.html?from=dashboard.html'">Approve ✓</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==========================================================================
+           TAB 4: RATINGS
+           ========================================================================== -->
+      <section id="tab-ratings" class="tab-pane">
+        <!-- Employee Ratings View -->
+        <div id="view-employee-ratings" class="dashboard-card">
+          <h4 class="card-title-text mb-4">My Client Ratings & Team Feedback</h4>
+          <div class="row align-items-center mb-4">
+            <div class="col-md-4 text-center border-end">
+              <div class="display-3 fw-bold text-danger">4.8</div>
+              <div class="stars-row justify-content-center">★★★★★</div>
+              <div class="text-muted mt-2">164 Completed Tasks Reviewed</div>
+            </div>
+            <div class="col-md-8 ps-md-4">
+              <div class="d-flex align-items-center gap-2 mb-2"><span style="width:60px;" class="small text-muted">5 Stars</span><div class="skill-track-outer"><div class="skill-track-fill" style="background: #F59E0B; width: 85%;"></div></div><span class="small text-muted">85%</span></div>
+              <div class="d-flex align-items-center gap-2 mb-2"><span style="width:60px;" class="small text-muted">4 Stars</span><div class="skill-track-outer"><div class="skill-track-fill" style="background: #F59E0B; width: 12%;"></div></div><span class="small text-muted">12%</span></div>
+            </div>
+          </div>
+          <div class="p-3 bg-light rounded border"><strong class="d-block mb-1">X Company Tech Lead ⭐️ 5.0</strong><p class="m-0 text-muted small">"Outstanding UI delivery and micro-animations!"</p></div>
+        </div>
+
+        <!-- Admin Ratings View -->
+        <div id="view-admin-ratings" style="display: none;">
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-navy">
+                <div>
+                  <div class="banner-lbl-title">Overall CSAT</div>
+                  <div class="banner-subtext">Client Satisfaction</div>
+                </div>
+                <div class="banner-val-number">4.95</div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-cyan">
+                <div>
+                  <div class="banner-lbl-title">Net Promoter</div>
+                  <div class="banner-subtext">Industry NPS Index</div>
+                </div>
+                <div class="banner-val-number">+82 NPS</div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-emerald">
+                <div>
+                  <div class="banner-lbl-title">SLA Accuracy</div>
+                  <div class="banner-subtext">On-Time Delivery</div>
+                </div>
+                <div class="banner-val-number">99.4%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+              <div class="admin-card-panel">
+                <div class="admin-panel-head">
+                  <h4 class="admin-panel-title">Client Ratings & CSAT Feedback</h4>
+                  <div class="stars-row">★★★★★</div>
+                </div>
+                <div class="d-flex flex-column gap-3">
+                  <div class="p-3 bg-light rounded border">
+                    <strong class="text-primary">Fortune 500 Financial Group ⭐️ 5.0</strong>
+                    <p class="m-0 text-muted small mt-1">"Stackly's architecture processed over $100M in daily transactions with zero downtime during peak season."</p>
+                  </div>
+                  <div class="p-3 bg-light rounded border">
+                    <strong class="text-primary">Healthcare Enterprise Network ⭐️ 4.9</strong>
+                    <p class="m-0 text-muted small mt-1">"ISO-27001 compliance and automated security controls exceeded our regulatory requirements."</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="admin-card-panel">
+                <div class="admin-panel-head">
+                  <h4 class="admin-panel-title">Quality Audit Telemetry</h4>
+                  <span class="badge bg-success">EXCELLENT</span>
+                </div>
+                <div class="progress-grid-2x2">
+                  <div class="grid-prog-item">
+                    <div class="prog-item-top"><span class="prog-pct-big" style="color:#EF4444;">99.4%</span><span class="prog-lbl-name">SLA Delivery</span></div>
+                    <div class="prog-bar-track"><div class="prog-bar-fill" style="background:#EF4444; width:99.4%;"></div></div>
+                  </div>
+                  <div class="grid-prog-item">
+                    <div class="prog-item-top"><span class="prog-pct-big" style="color:#10B981;">98.7%</span><span class="prog-lbl-name">Client Satisfaction</span></div>
+                    <div class="prog-bar-track"><div class="prog-bar-fill" style="background:#10B981; width:98.7%;"></div></div>
+                  </div>
+                  <div class="grid-prog-item">
+                    <div class="prog-item-top"><span class="prog-pct-big" style="color:#3B82F6;">96.0%</span><span class="prog-lbl-name">Net Promoter Index</span></div>
+                    <div class="prog-bar-track"><div class="prog-bar-fill" style="background:#3B82F6; width:96%;"></div></div>
+                  </div>
+                  <div class="grid-prog-item">
+                    <div class="prog-item-top"><span class="prog-pct-big" style="color:#F59E0B;">94.8%</span><span class="prog-lbl-name">Code Audit Quality</span></div>
+                    <div class="prog-bar-track"><div class="prog-bar-fill" style="background:#F59E0B; width:94.8%;"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==========================================================================
+           TAB 5: REQUESTS
+           ========================================================================== -->
+      <section id="tab-requests" class="tab-pane">
+        <!-- Employee Requests View -->
+        <div id="view-employee-requests" class="dashboard-card">
+          <div class="request-toolbar">
+            <h4 class="card-title-text m-0">My Assigned Work Requests</h4>
+            <a href="404.html" class="btn-primary-stackly" style="text-decoration:none;">+ Create New Request</a>
+          </div>
+          <div class="request-filter-pills mb-4">
+            <button class="req-pill-btn active" onclick="filterRequests('all', this)">All Requests (36)</button>
+            <button class="req-pill-btn" onclick="filterRequests('pending', this)">Pending</button>
+            <button class="req-pill-btn" onclick="filterRequests('in-progress', this)">In Progress</button>
+            <button class="req-pill-btn" onclick="filterRequests('completed', this)">Completed</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table-custom">
+              <thead><tr><th>ID</th><th>Request Title</th><th>Department</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="requests-table-body">
+                <tr data-status="in-progress"><td>#REQ-9401</td><td><strong>Design UI/UX for X Company</strong></td><td>Design & UX</td><td><span class="badge bg-danger">HIGH</span></td><td><span class="status-badge in-progress">In Progress</span></td><td><button class="btn btn-sm btn-outline-danger" onclick="window.location.href='404.html?from=dashboard.html'">Details</button></td></tr>
+                <tr data-status="completed"><td>#REQ-9402</td><td><strong>Developing Mobile App API</strong></td><td>Engineering</td><td><span class="badge bg-secondary">MED</span></td><td><span class="status-badge completed">Completed</span></td><td><button class="btn btn-sm btn-outline-danger" onclick="window.location.href='404.html?from=dashboard.html'">Details</button></td></tr>
+                <tr data-status="pending"><td>#REQ-9403</td><td><strong>Editing Video Assets</strong></td><td>Marketing</td><td><span class="badge bg-warning text-dark">LOW</span></td><td><span class="status-badge pending">Pending</span></td><td><button class="btn btn-sm btn-outline-danger" onclick="window.location.href='404.html?from=dashboard.html'">Details</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Requests View -->
+        <div id="view-admin-requests" style="display: none;">
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-navy">
+                <div>
+                  <div class="banner-lbl-title">Pending Requests</div>
+                  <div class="banner-subtext">Awaiting Admin Approval</div>
+                </div>
+                <div class="banner-val-number">148</div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-cyan">
+                <div>
+                  <div class="banner-lbl-title">Approved Requisitions</div>
+                  <div class="banner-subtext">Processed This Month</div>
+                </div>
+                <div class="banner-val-number">1,420</div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-emerald">
+                <div>
+                  <div class="banner-lbl-title">Approved Budget</div>
+                  <div class="banner-subtext">Total Approved Expenditure</div>
+                </div>
+                <div class="banner-val-number">$ 2.4M</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card-panel">
+            <div class="request-toolbar">
+              <div>
+                <h4 class="admin-panel-title">Executive Approval Desk & Requisitions Queue</h4>
+                <p class="text-muted small m-0">Review budget scale requisitions, compliance clearance certificates, and staff headcount expansion.</p>
+              </div>
+              <button class="btn btn-danger fw-bold" onclick="window.location.href='404.html?from=dashboard.html'">Batch Approve All (148)</button>
+            </div>
+
+            <div class="request-filter-pills mb-4">
+              <button  class="req-pill-btn active">Pending Approval (148)</button>
+              <button  class="req-pill-btn">High Priority (12)</button>
+              <button  class="req-pill-btn">Approved Requisitions (1,420)</button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table-custom">
+                <thead><tr><th>ID</th><th>Requisition Title</th><th>Submitted By</th><th>Priority</th><th>Status</th><th>Executive Action</th></tr></thead>
+                <tbody>
+                  <tr><td>#ADM-801</td><td><strong>Kubernetes Server Cluster Expansion ($24.5K)</strong></td><td>CTO Infra Team</td><td><span class="badge bg-danger">HIGH</span></td><td><span class="status-badge pending">Pending Approval</span></td><td><button class="btn btn-sm btn-danger fw-bold" onclick="window.location.href='404.html?from=dashboard.html'">Approve Request</button></td></tr>
+                  <tr><td>#ADM-802</td><td><strong>Q3 Enterprise Security Compliance Certificate</strong></td><td>Cybersecurity Team</td><td><span class="badge bg-danger">CRITICAL</span></td><td><span class="status-badge in-progress">In Audit</span></td><td><button class="btn btn-sm btn-outline-danger fw-bold" onclick="window.location.href='404.html?from=dashboard.html'">Grant Approval</button></td></tr>
+                  <tr><td>#ADM-803</td><td><strong>Senior Staff Hiring Requisition (5 Personnel)</strong></td><td>HR Talent Team</td><td><span class="badge bg-secondary">MED</span></td><td><span class="status-badge completed">Approved ✓</span></td><td><button class="btn btn-sm btn-outline-secondary" onclick="window.location.href='404.html?from=dashboard.html'">View File</button></td></tr>
+                  <tr><td>#ADM-804</td><td><strong>Hardware AI Compute Cluster Scale ($50K)</strong></td><td>R&D AI Team</td><td><span class="badge bg-danger">HIGH</span></td><td><span class="status-badge pending">Pending Approval</span></td><td><button class="btn btn-sm btn-danger fw-bold" onclick="window.location.href='404.html?from=dashboard.html'">Approve Request</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==========================================================================
+           TAB 6: LEADERBOARD
+           ========================================================================== -->
+      <section id="tab-leaderboard" class="tab-pane">
+        <!-- Employee Leaderboard View -->
+        <div id="view-employee-leaderboard" class="dashboard-card">
+          <h4 class="card-title-text mb-4 text-center">Top Performing Employee Rankings</h4>
+          <div class="podium-container">
+            <div class="podium-card silver"><div class="podium-crown">🥈</div><img src="asset_4596dc1b.webp" alt="Avatar" class="podium-avatar"><h6 class="fw-bold m-0">Sarah Jenkins</h6><div class="small" style="color: var(--text-muted);">Engineering</div><div class="fw-bold text-danger mt-2">91 Points</div></div>
+            <div class="podium-card gold"><div class="podium-crown">👑</div><img src="asset_a0e2ff8a.webp" alt="Avatar" class="podium-avatar"><h6 class="fw-bold m-0" id="podium-user-name">Jason Stackly</h6><div class="small" style="color: var(--text-muted);">Systems Arch</div><div class="fw-bold text-danger mt-2">96 Points</div></div>
+            <div class="podium-card bronze"><div class="podium-crown">🥉</div><img src="asset_2a6a5e65.webp" alt="Avatar" class="podium-avatar"><h6 class="fw-bold m-0">Alex Rivera</h6><div class="small" style="color: var(--text-muted);">UI/UX Design</div><div class="fw-bold text-danger mt-2">88 Points</div></div>
+          </div>
+        </div>
+
+        <!-- Admin Leaderboard View -->
+        <div id="view-admin-leaderboard" style="display: none;">
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-navy">
+                <div>
+                  <div class="banner-lbl-title">Top Department</div>
+                  <div class="banner-subtext">Systems Architecture</div>
+                </div>
+                <div class="banner-val-number">#1 RANK</div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-cyan">
+                <div>
+                  <div class="banner-lbl-title">Total Projects</div>
+                  <div class="banner-subtext">Delivered This Quarter</div>
+                </div>
+                <div class="banner-val-number">1,110</div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="admin-top-banner-card banner-card-emerald">
+                <div>
+                  <div class="banner-lbl-title">Company MVP</div>
+                  <div class="banner-subtext">Quarterly Winner</div>
+                </div>
+                <div class="banner-val-number" id="banner-user-name">Jason S.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+              <div class="admin-card-panel">
+                <div class="admin-panel-head">
+                  <h4 class="admin-panel-title">Department Rankings Podium</h4>
+                  <a href="404.html" class="btn btn-sm btn-primary fw-bold" style="text-decoration:none;">+ Nominate MVP</a>
+                </div>
+                <div class="podium-container">
+                  <div class="podium-card silver"><div class="podium-crown">🥈</div><div class="display-6 mb-2">☁️</div><h6 class="fw-bold m-0">Cloud Infra</h6><div class="small" style="color: var(--text-muted);">380 Projects</div><div class="fw-bold text-danger mt-2">95.2 Score</div></div>
+                  <div class="podium-card gold"><div class="podium-crown">👑</div><div class="display-6 mb-2">💻</div><h6 class="fw-bold m-0">Systems Arch</h6><div class="small" style="color: var(--text-muted);">420 Projects</div><div class="fw-bold text-danger mt-2">98.4 Score</div></div>
+                  <div class="podium-card bronze"><div class="podium-crown">🥉</div><div class="display-6 mb-2">🎨</div><h6 class="fw-bold m-0">UI/UX Design</h6><div class="small" style="color: var(--text-muted);">310 Projects</div><div class="fw-bold text-danger mt-2">92.8 Score</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="admin-card-panel">
+                <div class="admin-panel-head">
+                  <h4 class="admin-panel-title">Department Throughput Telemetry</h4>
+                  <span class="badge bg-success">HIGH PERFORMANCE</span>
+                </div>
+                <div class="progress-grid-2x2">
+                  <div class="grid-prog-item">
+                    <div class="prog-item-top"><span class="prog-pct-big" style="color:#EF4444;">98.4%</span><span class="prog-lbl-name">Systems Architecture</span></div>
+                    <div class="prog-bar-track"><div class="prog-bar-fill" style="background:#EF4444; width:98.4%;"></div></div>
+                  </div>
+                  <div class="grid-prog-item">
+                    <div class="prog-item-top"><span class="prog-pct-big" style="color:#10B981;">95.2%</span><span class="prog-lbl-name">Cloud Infrastructure</span></div>
+                    <div class="prog-bar-track"><div class="prog-bar-fill" style="background:#10B981; width:95.2%;"></div></div>
+                  </div>
+                  <div class="grid-prog-item">
+                    <div class="prog-item-top"><span class="prog-pct-big" style="color:#3B82F6;">92.8%</span><span class="prog-lbl-name">Product Design Systems</span></div>
+                    <div class="prog-bar-track"><div class="prog-bar-fill" style="background:#3B82F6; width:92.8%;"></div></div>
+                  </div>
+                  <div class="grid-prog-item">
+                    <div class="prog-item-top"><span class="prog-pct-big" style="color:#F59E0B;">89.6%</span><span class="prog-lbl-name">Security & Compliance</span></div>
+                    <div class="prog-bar-track"><div class="prog-bar-fill" style="background:#F59E0B; width:89.6%;"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+</div>
+
+
+<!-- ==========================================================================
+     INTERACTIVE MODALS
+     ========================================================================== -->
+<div class="modal-backdrop-custom" id="custom-modal">
+  <div class="modal-box">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold m-0" id="modal-title">Learn Skill</h5>
+      <button class="btn-close" onclick="closeCustomModal()"></button>
+    </div>
+    <div id="modal-body-content">
+      <p class="text-muted">Explore interactive learning modules and skill certification tracks.</p>
+    </div>
+    <div class="mt-4 text-end">
+      <button class="btn-primary-stackly" onclick="closeCustomModal()">Close Modal</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==========================================================================
+     JAVASCRIPT LOGIC & ANIMATIONS
+     ========================================================================== -->
+<script>
+/* Initial State & Session Management */
+let currentRole = localStorage.getItem('stackly_role') || 'employee';
+let currentTheme = localStorage.getItem('stackly_theme') || 'light';
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  updateThemeIcon();
+  setConsoleRole(currentRole);
+
+  const email = localStorage.getItem('stackly_user_email') || '';
+  const profName = document.getElementById('profile-display-name');
+  const profAdmin = document.getElementById('profile-admin-name');
+  const profInput = document.getElementById('prof-input-name');
+  const podiumName = document.getElementById('podium-user-name');
+  const bannerName = document.getElementById('banner-user-name');
+  const authorName = document.getElementById('author-user-name');
+  if (profName) profName.textContent = email;
+  if (profAdmin) profAdmin.textContent = email;
+  if (profInput) profInput.value = email;
+  if (podiumName) podiumName.textContent = email;
+  if (bannerName) bannerName.textContent = email.split('@')[0];
+  if (authorName) authorName.textContent = email;
+
+  runCounterAnimations();
+});
+
+/* ---------------- Theme Switcher ---------------- */
+function toggleTheme() {
+  currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  localStorage.setItem('stackly_theme', currentTheme);
+  updateThemeIcon();
+}
+
+function updateThemeIcon() {
+  const icon = document.getElementById('theme-icon');
+  if (currentTheme === 'dark') {
+    icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  } else {
+    icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+  }
+}
+
+/* ---------------- Role Switcher (Admin vs Employee Views for ALL Tabs) ---------------- */
+function setConsoleRole(role) {
+  currentRole = role;
+  localStorage.setItem('stackly_role', role);
+
+  const empBtn = document.getElementById('role-btn-emp');
+  const adminBtn = document.getElementById('role-btn-admin');
+  const userDisp = document.getElementById('user-display-name');
+  const savedEmail = localStorage.getItem('stackly_user_email') || (role === 'admin' ? 'Jason (Admin)' : 'Jason');
+
+  // Sidebar Nav Labels
+  const navDash = document.getElementById('nav-label-dashboard');
+  const navProf = document.getElementById('nav-label-profile');
+  const navSkil = document.getElementById('nav-label-skills');
+  const navRate = document.getElementById('nav-label-ratings');
+  const navReqs = document.getElementById('nav-label-requests');
+  const navLead = document.getElementById('nav-label-leaderboard');
+  const reqBadge = document.getElementById('sidebar-req-badge');
+  const notifBadge = document.getElementById('notif-count-badge');
+  const notifHead = document.getElementById('notif-head-text');
+  const notifFeed = document.getElementById('notif-feed-list');
+
+  // Views elements for ALL tabs
+  const empViews = [
+    document.getElementById('view-employee-dashboard'),
+    document.getElementById('view-employee-profile'),
+    document.getElementById('view-employee-skills'),
+    document.getElementById('view-employee-ratings'),
+    document.getElementById('view-employee-requests'),
+    document.getElementById('view-employee-leaderboard')
+  ];
+
+  const adminViews = [
+    document.getElementById('view-admin-dashboard'),
+    document.getElementById('view-admin-profile'),
+    document.getElementById('view-admin-skills'),
+    document.getElementById('view-admin-ratings'),
+    document.getElementById('view-admin-requests'),
+    document.getElementById('view-admin-leaderboard')
+  ];
+
+  if (role === 'admin') {
+    if (adminBtn) adminBtn.classList.add('active');
+    if (empBtn) empBtn.classList.remove('active');
+    if (userDisp) userDisp.textContent = savedEmail + ' (Admin)';
+
+    // Update Sidebar Labels for Admin
+    if (navDash) navDash.textContent = 'Admin Dashboard';
+    if (navProf) navProf.textContent = 'Admin Profile';
+    if (navSkil) navSkil.textContent = 'Company Skills';
+    if (navRate) navRate.textContent = 'Company Ratings';
+    if (navReqs) navReqs.textContent = 'Approval Requests';
+    if (navLead) navLead.textContent = 'Department Ranking';
+    if (reqBadge) reqBadge.textContent = '148';
+
+    // Show Admin views, hide Employee views across all tabs
+    empViews.forEach(v => { if (v) v.style.display = 'none'; });
+    adminViews.forEach(v => { if (v) v.style.display = 'block'; });
+
+    if (notifBadge) notifBadge.textContent = '148 Pending';
+    if (notifHead) notifHead.textContent = 'Admin Approvals Desk';
+    if (notifFeed) {
+      notifFeed.innerHTML = `
+        <div class="p-2 bg-light rounded border"><strong>Kubernetes Scale ($24.5K)</strong><div class="text-muted" style="font-size:11px;">Pending Executive Signature</div></div>
+        <div class="p-2 bg-light rounded border"><strong>Q3 Security Audit</strong><div class="text-muted" style="font-size:11px;">Cleared by CISO Office</div></div>
+      `;
+    }
+  } else {
+    if (empBtn) empBtn.classList.add('active');
+    if (adminBtn) adminBtn.classList.remove('active');
+    if (userDisp) userDisp.textContent = savedEmail + ' (Employee)';
+
+    // Update Sidebar Labels for Employee
+    if (navDash) navDash.textContent = 'Dashboard';
+    if (navProf) navProf.textContent = 'Profile';
+    if (navSkil) navSkil.textContent = 'My Skills';
+    if (navRate) navRate.textContent = 'My Ratings';
+    if (navReqs) navReqs.textContent = 'My Requests';
+    if (navLead) navLead.textContent = 'Leaderboard';
+    if (reqBadge) reqBadge.textContent = '36';
+
+    // Show Employee views, hide Admin views across all tabs
+    adminViews.forEach(v => { if (v) v.style.display = 'none'; });
+    empViews.forEach(v => { if (v) v.style.display = 'block'; });
+
+    if (notifBadge) notifBadge.textContent = '3 New';
+    if (notifHead) notifHead.textContent = 'Employee Notifications';
+    if (notifFeed) {
+      notifFeed.innerHTML = `
+        <div class="p-2 bg-light rounded border"><strong>New Task Assigned #REQ-9401</strong><div class="text-muted" style="font-size:11px;">Deploy API Hotfix (Priority: High)</div></div>
+        <div class="p-2 bg-light rounded border"><strong>Skill Verification Approved ✓</strong><div class="text-muted" style="font-size:11px;">Programming 85% verified by Lead</div></div>
+      `;
+    }
+  }
+
+  // Refresh page title for active tab
+  const activePane = document.querySelector('.tab-pane.active');
+  const activeTabId = activePane ? activePane.id.replace('tab-', '') : 'dashboard';
+  const activeNavBtn = document.querySelector('.nav-item-btn.active');
+  if (activeTabId && activeNavBtn) {
+    const titles = {
+      dashboard: role === 'admin' ? 'Admin Analytics & Sales Report' : 'Employee Workstation',
+      profile: role === 'admin' ? 'Executive Admin Profile & Security' : 'Profile Settings',
+      skills: role === 'admin' ? 'Organization Skill Capability Matrix' : 'My Personal Skills',
+      ratings: role === 'admin' ? 'Enterprise Quality Benchmark & CSAT' : 'Ratings & Appraisals',
+      requests: role === 'admin' ? 'Executive Decision Desk & Approvals' : 'My Work Requests',
+      leaderboard: role === 'admin' ? 'Department Performance Rankings' : 'Team Leaderboard'
+    };
+    document.getElementById('header-tab-title').textContent = titles[activeTabId] || 'Dashboard';
+  }
+}
+
+/* ---------------- SPA Tab Switching ---------------- */
+function switchTab(tabId, btnElement) {
+  sessionStorage.setItem('stackly_dashboard_tab', tabId);
+  document.querySelectorAll('.nav-item-btn').forEach(btn => btn.classList.remove('active'));
+  if (btnElement) btnElement.classList.add('active');
+
+  const titles = {
+    dashboard: currentRole === 'admin' ? 'Admin Analytics & Sales Report' : 'Employee Workstation',
+    profile: currentRole === 'admin' ? 'Executive Admin Profile & Security' : 'Profile Settings',
+    skills: currentRole === 'admin' ? 'Organization Skill Capability Matrix' : 'My Personal Skills',
+    ratings: currentRole === 'admin' ? 'Enterprise Quality Benchmark & CSAT' : 'Ratings & Appraisals',
+    requests: currentRole === 'admin' ? 'Executive Decision Desk & Approvals' : 'My Work Requests',
+    leaderboard: currentRole === 'admin' ? 'Department Performance Rankings' : 'Team Leaderboard'
+  };
+  document.getElementById('header-tab-title').textContent = titles[tabId] || 'Dashboard';
+
+  document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+  const activePane = document.getElementById('tab-' + tabId);
+  if (activePane) activePane.classList.add('active');
+
+  document.getElementById('sidebar').classList.remove('mobile-open');
+
+  if (tabId === 'dashboard') {
+    runCounterAnimations();
+  }
+}
+
+/* ---------------- Counter & Gauge Animations ---------------- */
+function runCounterAnimations() {
+  if (currentRole === 'employee') {
+    animateValue(document.getElementById('hero-counter-num'), 0, 86, 1500);
+    animateValue(document.getElementById('mini-skills-points'), 0, 86, 1500);
+    setGaugePercent(86, 'hero-gauge-ring');
+    setGaugePercent(86, 'skills-mini-ring');
+  }
+  animateSkillBars();
+}
+
+function animateValue(obj, start, end, duration) {
+  if (!obj) return;
+  let startTimestamp = null;
+  const step = (timestamp) => {
+    if (!startTimestamp) startTimestamp = timestamp;
+    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+    obj.innerHTML = Math.floor(progress * (end - start) + start);
+    if (progress < 1) {
+      window.requestAnimationFrame(step);
+    }
+  };
+  window.requestAnimationFrame(step);
+}
+
+function setGaugePercent(pct, ringId) {
+  const ring = document.getElementById(ringId);
+  const offset = 283 - (283 * pct) / 100;
+  if (ring) ring.style.strokeDashoffset = offset;
+}
+
+function animateSkillBars() {
+  document.querySelectorAll('.skill-track-fill').forEach(bar => {
+    const pct = bar.getAttribute('data-pct') || '80';
+    bar.style.width = '0%';
+    setTimeout(() => {
+      bar.style.width = pct + '%';
+    }, 150);
+  });
+}
+
+/* ---------------- Interactive Actions & Modals ---------------- */
+function openLearnModal(title, detail) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body-content').innerHTML = `
+    <div class="p-3 bg-light rounded border mb-3">
+      <h6 class="fw-bold">${detail}</h6>
+      <p class="small text-muted mb-0">Complete hands-on enterprise exercises, unlock skill badges, and increase your overall performance score!</p>
+    </div>
+    <div class="d-flex align-items-center justify-content-between p-2 border rounded">
+      <span class="small font-monospace">Modules: 12 Interactive Lessons</span>
+      <span class="badge bg-success">Enrolled ✓</span>
+    </div>
+  `;
+  document.getElementById('custom-modal').classList.add('is-open');
+}
+
+function openSkillModal() {
+  document.getElementById('modal-title').textContent = currentRole === 'admin' ? 'Create Competency Framework' : 'Request Skill Endorsement';
+  document.getElementById('modal-body-content').innerHTML = `
+    <form onsubmit="event.preventDefault(); closeCustomModal();">
+      <div class="mb-3">
+        <label class="form-label small fw-bold">Framework Name</label>
+        <input type="text" class="form-control" placeholder="e.g. Distributed Kubernetes Systems" required>
+      </div>
+      <button type="submit" class="btn-primary-stackly w-100 justify-content-center">Save Framework →</button>
+    </form>
+  `;
+  document.getElementById('custom-modal').classList.add('is-open');
+}
+
+function openNewRequestModal() {
+  document.getElementById('modal-title').textContent = 'Create New Request';
+  document.getElementById('modal-body-content').innerHTML = `
+    <form onsubmit="submitNewRequest(event)">
+      <div class="mb-3">
+        <label class="form-label small fw-bold">Request Title</label>
+        <input type="text" class="form-control" placeholder="e.g., Design UI/UX Component" required id="new-req-title">
+      </div>
+      <div class="mb-3">
+        <label class="form-label small fw-bold">Department</label>
+        <select class="form-select" id="new-req-dept">
+          <option>Engineering</option>
+          <option>Design & UX</option>
+          <option>Marketing</option>
+          <option>Systems Architecture</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary-stackly w-100 justify-content-center">Submit Request →</button>
+    </form>
+  `;
+  document.getElementById('custom-modal').classList.add('is-open');
+}
+
+function submitNewRequest(e) {
+  e.preventDefault();
+  const title = document.getElementById('new-req-title').value;
+  const dept = document.getElementById('new-req-dept').value;
+
+  const table = document.getElementById('requests-table-body');
+  if (table) {
+    const newRow = document.createElement('tr');
+    newRow.setAttribute('data-status', 'pending');
+    const reqId = '#REQ-' + Math.floor(1000 + Math.random() * 9000);
+    newRow.innerHTML = `
+      <td>${reqId}</td>
+      <td><strong>${title}</strong></td>
+      <td>${dept}</td>
+      <td><span class="badge bg-danger">HIGH</span></td>
+      <td><span class="status-badge pending">Pending</span></td>
+      <td><button class="btn btn-sm btn-outline-danger" onclick="viewRequestDetails('${reqId}')">Details</button></td>
+    `;
+    table.prepend(newRow);
+  }
+
+  const badge = document.getElementById('sidebar-req-badge');
+  if (badge) badge.textContent = parseInt(badge.textContent || 0) + 1;
+
+  closeCustomModal();
+  switchTab('requests', document.querySelectorAll('.nav-item-btn')[4]);
+}
+
+function closeCustomModal() {
+  document.getElementById('custom-modal').classList.remove('is-open');
+}
+
+function filterRequests(status, btn) {
+  document.querySelectorAll('.req-pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  document.querySelectorAll('#requests-table-body tr').forEach(row => {
+    if (status === 'all' || row.getAttribute('data-status') === status) {
+      row.style.display = '';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+}
+
+function viewRequestDetails(reqId) {
+  }
+
+
+
+function toggleNotifDrawer() {
+  document.getElementById('notif-drawer').classList.toggle('is-active');
+}
+
+function toggleMobileSidebar() {
+  var sidebar = document.getElementById('sidebar');
+  if (sidebar) {
+    sidebar.classList.toggle('mobile-open');
+    if (sidebar.classList.contains('mobile-open')) {
+      document.body.classList.add('menu-open');
+    } else {
+      document.body.classList.remove('menu-open');
+    }
+  }
+}
+
+function handleLogout() {
+  window.location.href = 'login.html';
+}
+
+function scrollCarousel(dir) {
+  const container = document.getElementById('recommended-grid-box');
+  if (container) container.scrollBy({ left: dir * 260, behavior: 'smooth' });
+}
+</script>
+
+<!-- Stackly Exact Tab & Role History Restoration Script -->
+<script>
+(function() {
+  localStorage.setItem('stackly_last_page', 'dashboard.html');
+
+  // Intercept click on any button or link pointing to 404
+  document.addEventListener('click', function(e) {
+    var target = e.target.closest('a[href*="404.html"], button[onclick*="404.html"], .social-row a');
+    if (target) {
+      sessionStorage.setItem('stackly_scroll_pos', window.scrollY || window.pageYOffset);
+      localStorage.setItem('stackly_last_page', 'dashboard.html');
+      
+      // Explicitly store current active tab
+      var activePane = document.querySelector('.tab-pane.active');
+      if (activePane) {
+        var tId = activePane.id.replace('tab-', '');
+        sessionStorage.setItem('stackly_dashboard_tab', tId);
+      }
+    }
+  }, true);
+
+  // Restore exact role, active tab, and scroll position on page load
+  window.addEventListener('DOMContentLoaded', function() {
+    var savedTab = sessionStorage.getItem('stackly_dashboard_tab');
+    if (savedTab && typeof switchTab === 'function') {
+      var navBtns = document.querySelectorAll('.nav-item-btn');
+      var targetBtn = null;
+      navBtns.forEach(function(btn) {
+        var oc = btn.getAttribute('onclick') || '';
+        if (oc.includes("switchTab('" + savedTab + "'")) {
+          targetBtn = btn;
+        }
+      });
+      switchTab(savedTab, targetBtn);
+    }
+
+    var savedPos = sessionStorage.getItem('stackly_scroll_pos');
+    if (savedPos !== null) {
+      sessionStorage.removeItem('stackly_scroll_pos');
+      var targetY = parseInt(savedPos, 10);
+      window.scrollTo(0, targetY);
+      setTimeout(function() { window.scrollTo(0, targetY); }, 100);
+      setTimeout(function() { window.scrollTo(0, targetY); }, 300);
+    }
+  });
+})();
+</script>
+
+<!-- Stackly Strict .COM Email Validation Script -->
+<script>
+(function() {
+  function validateComEmail(email) {
+    if (!email) return true;
+    return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[cC][oO][mM]$/.test(email.trim());
+  }
+
+  document.addEventListener('submit', function(e) {
+    var form = e.target;
+    var emailInputs = form.querySelectorAll('input[type="email"], input[name*="email"], input[id*="email"]');
+    
+    for (var i = 0; i < emailInputs.length; i++) {
+      var emailVal = emailInputs[i].value.trim();
+      if (emailVal && !validateComEmail(emailVal)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        alert('Invalid Email Address! Email MUST end with .com (e.g. user@domain.com)');
+        emailInputs[i].focus();
+        return false;
+      }
+    }
+  }, true);
+})();
+</script>
+
+<!-- Stackly Unique Glass Mask Navbar Scroll Script -->
+<script>
+(function() {
+  function handleNavScroll() {
+    var nav = document.querySelector('.stackly-nav');
+    if (nav) {
+      if (window.scrollY > 20) {
+        nav.classList.add('scrolled');
+        nav.classList.add('is-scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+        nav.classList.remove('is-scrolled');
+      }
+    }
+  }
+  window.addEventListener('scroll', handleNavScroll, { passive: true });
+  document.addEventListener('DOMContentLoaded', handleNavScroll);
+})();
+</script>
+
+</body>
+</html>

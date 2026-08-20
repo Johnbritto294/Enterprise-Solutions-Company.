@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Page Not Found | Stackly Enterprise</title>
+<meta name="description" content="The page you requested could not be found on Stackly Enterprise Console.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<style>
+:root {
+  --signal-red:       #B91C1C;
+  --signal-red-hover: #DC2626;
+  --signal-bright:    #EF4444;
+  --signal-glow:      rgba(185, 28, 28, 0.3);
+  
+  --bg-main:          #070707;
+  --bg-card:          #11131A;
+  --bg-card-sub:      #181B24;
+  --text-main:        #F8FAFC;
+  --text-muted:       #94A3B8;
+  --border-color:     #222634;
+  --border-strong:    #333A4E;
+  
+  --font-display: 'Space Grotesk', -apple-system, sans-serif;
+  --font-body:    'Inter', -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+[data-theme="light"] {
+  --bg-main:          #F3F5F9;
+  --bg-card:          #FFFFFF;
+  --bg-card-sub:      #F8FAFC;
+  --text-main:        #0F172A;
+  --text-muted:       #64748B;
+  --border-color:     #E2E8F0;
+  --border-strong:    #CBD5E1;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Header Navbar */
+.top-nav {
+  padding: 24px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-main);
+}
+
+.brand-logo-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-logo-img {
+  height: 36px;
+  width: auto;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+}
+
+.theme-toggle-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: all 0.25s ease;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--signal-red);
+  color: var(--signal-red);
+  transform: rotate(20deg);
+}
+
+/* 404 Main Container */
+.error-hero-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.error-card {
+  background: var(--bg-card);
+  border-radius: 32px;
+  padding: 56px 48px;
+  max-width: 680px;
+  width: 100%;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  animation: floatCard 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatCard {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
+.error-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(185, 28, 28, 0.1);
+  color: var(--signal-bright);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(185, 28, 28, 0.25);
+  margin-bottom: 24px;
+}
+
+/* Giant 404 Text */
+.big-404-number {
+  font-family: var(--font-display);
+  font-size: 110px;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, var(--signal-bright) 0%, var(--signal-red) 50%, #7F1D1D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 16px;
+  text-shadow: 0 10px 30px rgba(185, 28, 28, 0.2);
+}
+
+.error-heading {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 14px;
+}
+
+.error-description {
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 520px;
+  margin: 0 auto 36px;
+}
+
+/* Action Buttons */
+.btn-group-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-btn-home {
+  background: var(--signal-red);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 28px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(185, 28, 28, 0.35);
+  transition: all 0.25s ease;
+}
+
+.btn-btn-home:hover {
+  background: var(--signal-red-hover);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(185, 28, 28, 0.45);
+}
+
+.btn-btn-back {
+  background: var(--bg-card-sub);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 14px 28px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  position: relative;
+  z-index: 100;
+  pointer-events: auto !important;
+  transition: all 0.25s ease;
+}
+
+.btn-btn-back:hover {
+  background: var(--bg-card);
+  color: var(--signal-red);
+  border-color: var(--signal-red);
+  transform: translateY(-2px);
+}
+
+/* Footer */
+.footer-bar {
+  padding: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+}
+
+/* ---- High-Definition (HD) Crisp Clear Hero Image Override ---- */
+.page-hero-bg {
+  image-rendering: -webkit-optimize-contrast !important;
+  filter: brightness(1.04) contrast(1.06) !important;
+}
+.page-hero-bg::before {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: linear-gradient(180deg, rgba(7,7,7,0.18) 0%, rgba(7,7,7,0.48) 100%) !important;
+}
+.hero-photo-wrap img, .hero-photo-wrap video, .hero-visual img, .auth-visual img, .img-rounded-frame img {
+  filter: brightness(1.03) contrast(1.05) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  image-rendering: -webkit-optimize-contrast !important;
+}
+
+
+
+/* ==========================================================================
+   PERFECT STABLE MOBILE VIEW (ZERO HORIZONTAL SCROLL & ROCK-SOLID TYPOGRAPHY)
+   ========================================================================== */
+html {
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+body {
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  position: relative !important;
+  touch-action: pan-y !important; /* Prevents side-swiping wobble */
+}
+
+*, *::before, *::after {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 991px) {
+  html, body, .app-container, .main-wrapper, .content-body, .container-max, section, div, header, footer {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  table {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  h1, h2, h3, h4, h5, h6, p, span, a, div, td, th, label, input, button {
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    hyphens: auto;
+  }
+
+  .h-rail, .marquee-wrap, .img-rotator-frame, .hero-visual, .whitepaper-card, .office-card, .sidebar, .top-header {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  .nav-inner, .stackly-nav {
+    max-width: 100% !important;
+  }
+}
+
+
+*, *::before, *::after {
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+@media (max-width: 991px) {
+  html, body, .app-container, .main-wrapper, .content-body, .container-max, section, div, header, footer {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  table {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  h1, h2, h3, h4, h5, h6, p, span, a, div, td, th, label {
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    hyphens: auto;
+  }
+
+  .h-rail, .marquee-wrap, .img-rotator-frame, .hero-visual, .whitepaper-card, .office-card {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  .nav-inner, .stackly-nav {
+    max-width: 100% !important;
+  }
+}
+
+
+/* Guaranteed Hamburger Clickability */
+.nav-burger, .mobile-burger-btn {
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 10005 !important;
+}
+
+
+/* ==========================================================================
+   REMOVE DESKTOP NAV TEXT FROM MOBILE BACKGROUND
+   ========================================================================== */
+@media (max-width: 991px) {
+  .nav-links, .nav-actions,
+  .stackly-nav .nav-links, .stackly-nav .nav-actions,
+  .stackly-nav ul, .stackly-nav .btn-login, .stackly-nav .btn-stackly {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    height: 0 !important;
+    width: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+
+/* ==========================================================================
+   100% ELIMINATE BACKGROUND DESKTOP NAV TEXT LEAK ACROSS ALL VIEWPORTS
+   ========================================================================== */
+.stackly-nav .nav-inner {
+  overflow: hidden !important;
+  flex-wrap: nowrap !important;
+}
+
+.nav-links {
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+
+.nav-links a {
+  white-space: nowrap !important;
+}
+
+@media (max-width: 991px) {
+  .nav-links,
+  .nav-actions,
+  .stackly-nav .nav-links,
+  .stackly-nav .nav-actions,
+  .stackly-nav ul,
+  .stackly-nav li,
+  .stackly-nav .btn-login,
+  .stackly-nav .btn-stackly {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    max-width: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: absolute !important;
+    top: -9999px !important;
+    left: -9999px !important;
+  }
+}
+
+
+
+
+/* ==========================================================================
+   REMOVE TOP NAVBAR BAR GAP & ENSURE SEAMLESS FULL-BLEED HERO BACKGROUND
+   ========================================================================== */
+.stackly-nav {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 16px 0 0 0 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+}
+
+.stackly-nav.scrolled {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  padding: 10px 0 0 0 !important;
+}
+
+/* Ensure hero section extends seamlessly to the top edge */
+.hero, .page-hero, .page-hero-bg {
+  margin-top: 0 !important;
+  padding-top: 140px !important;
+}
+
+body, html {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+
+/* ==========================================================================
+   UNIQUE MODERN GLASS MASK NAVBAR (FLOATING PILL AT TOP -> GLASS HEADER ON SCROLL)
+   ========================================================================== */
+.stackly-nav {
+  position: fixed !important;
+  top: 16px !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+  transition: top 0.35s ease, padding 0.35s ease, background-color 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease !important;
+}
+
+.stackly-nav .nav-inner {
+  pointer-events: auto !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  background: rgba(18, 18, 18, 0.88) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 100px !important;
+  padding: 8px 14px 8px 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Unique State on Scroll: Transforms seamlessly to top 0 glass mask header */
+.stackly-nav.scrolled,
+.stackly-nav.is-scrolled {
+  top: 0 !important;
+  padding: 10px 0 !important;
+  background: rgba(10, 12, 18, 0.94) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border-bottom: 1px solid rgba(239, 68, 68, 0.35) !important;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.85), 0 0 25px rgba(185, 28, 28, 0.2) !important;
+}
+
+.stackly-nav.scrolled .nav-inner,
+.stackly-nav.is-scrolled .nav-inner {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 4px 0 !important;
+}
+
+@media (max-width: 991px) {
+  .stackly-nav {
+    top: 12px !important;
+  }
+  .stackly-nav.scrolled,
+  .stackly-nav.is-scrolled {
+    top: 0 !important;
+    padding: 8px 0 !important;
+  }
+}
+
+
+/* ==========================================================================
+   STRICT STACKLY LOGO ISOLATION (ZERO BACKGROUND TEXT BEHIND LOGO)
+   ========================================================================== */
+.brand {
+  position: relative !important;
+  z-index: 10005 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  background: transparent !important;
+  flex-shrink: 0 !important;
+  text-decoration: none !important;
+}
+
+.brand::before, .brand::after {
+  display: none !important;
+  content: "" !important;
+}
+
+.brand-img {
+  position: relative !important;
+  z-index: 10006 !important;
+  display: block !important;
+  height: 34px !important;
+  width: auto !important;
+  object-fit: contain !important;
+}
+
+.nav-inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+}
+
+
+
+/* 2. Desktop State (992px and up): Display inside the capsule pill ONLY */
+@media (min-width: 992px) {
+  .nav-links {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 4px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 50px !important;
+    overflow: hidden !important;
+  }
+
+  .nav-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+}
+
+/* 3. Mobile & Tablet State (991px and down): 100% Destroy from flow */
+@media (max-width: 991px) {
+  .nav-links,
+  .nav-actions,
+  .stackly-nav .nav-links,
+  .stackly-nav .nav-actions,
+  .stackly-nav ul,
+  .stackly-nav li,
+  .stackly-nav a:not(.brand) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    top: -99999px !important;
+    left: -99999px !important;
+  }
+}
+
+
+
+/* ==========================================================================
+   100% DESTROY MOBILE PANEL & OVERLAY ON DESKTOP (ELIMINATE ALL BACKGROUND LEAKS)
+   ========================================================================== */
+.mobile-panel,
+.mobile-overlay {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  top: -99999px !important;
+  left: -99999px !important;
+  width: 0 !important;
+  height: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  overflow: hidden !important;
+}
+
+@media (max-width: 991px) {
+  .mobile-panel {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    z-index: 99999 !important;
+    background: #090A0F !important;
+    background: linear-gradient(180deg, #0C0F17 0%, #06070A 100%) !important;
+    padding: 24px 20px 40px !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(-100%) !important;
+    transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    overflow-y: auto !important;
+    font-size: 16px !important;
+    line-height: normal !important;
+  }
+
+  .mobile-panel.is-open {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+  }
+
+  .mobile-overlay.is-open {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 99998 !important;
+  }
+}
+
+
+
+
+/* ==========================================================================
+   PERFECT HERO READOUT STATS ON MOBILE VIEW (NO VERTICAL LETTER BREAKS)
+   ========================================================================== */
+@media (max-width: 767px) {
+  .hero-readout {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+    margin-top: 36px !important;
+    padding-top: 20px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+    width: 100% !important;
+  }
+
+  .hero-readout .ro-item {
+    padding: 10px 4px !important;
+    margin-right: 0 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  .hero-readout .ro-item:last-child {
+    border-right: none !important;
+  }
+
+  .hero-readout .ro-val {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.02em !important;
+    word-break: normal !important;
+    color: #FFFFFF !important;
+  }
+
+  .hero-readout .ro-label {
+    font-size: 9px !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    hyphens: none !important;
+    text-align: center !important;
+    margin-top: 4px !important;
+    letter-spacing: 0.04em !important;
+    color: #CBD5E1 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-readout {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .hero-readout .ro-item {
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding-bottom: 14px !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+  }
+
+  .hero-readout .ro-item:last-child {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+  }
+
+  .hero-readout .ro-val {
+    font-size: 30px !important;
+  }
+
+  .hero-readout .ro-label {
+    font-size: 11px !important;
+    text-align: left !important;
+  }
+}
+
+
+/* ==========================================================================
+   PERFECT ZERO-LEAK CAPSULE NAVBAR (CLEAN UNIFIED & FULLY CONTAINED)
+   ========================================================================== */
+.stackly-nav {
+  position: fixed !important;
+  top: 16px !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+}
+
+.stackly-nav .nav-inner {
+  pointer-events: auto !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  background: rgba(18, 18, 18, 0.92) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 100px !important;
+  padding: 8px 14px 8px 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
+  overflow: hidden !important;
+  position: relative !important;
+  z-index: 1000 !important;
+}
+
+.stackly-nav.scrolled,
+.stackly-nav.is-scrolled {
+  top: 0 !important;
+  padding: 8px 0 !important;
+  background: rgba(10, 12, 18, 0.94) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border-bottom: 1px solid rgba(239, 68, 68, 0.35) !important;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.85) !important;
+}
+
+.stackly-nav.scrolled .nav-inner,
+.stackly-nav.is-scrolled .nav-inner {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 4px 0 !important;
+}
+
+@media (min-width: 992px) {
+  .stackly-nav .nav-links {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    align-items: center !important;
+    gap: 6px !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 4px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 50px !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: auto !important;
+    height: auto !important;
+    font-size: 14px !important;
+    line-height: normal !important;
+  }
+
+  .stackly-nav .nav-links li,
+  .stackly-nav .nav-links a {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .stackly-nav .nav-actions {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    align-items: center !important;
+    gap: 8px !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+  }
+
+  .stackly-nav .nav-burger {
+    display: none !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .stackly-nav {
+    top: 12px !important;
+  }
+
+  .stackly-nav .nav-inner {
+    padding: 8px 16px !important;
+    border-radius: 50px !important;
+    max-width: calc(100% - 24px) !important;
+  }
+
+  .stackly-nav .nav-links,
+  .stackly-nav .nav-links *,
+  .stackly-nav .nav-links li,
+  .stackly-nav .nav-links a,
+  .stackly-nav .nav-actions,
+  .stackly-nav .nav-actions *,
+  .stackly-nav .btn-login,
+  .stackly-nav .btn-stackly,
+  .stackly-nav ul,
+  .stackly-nav li {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    max-width: 0 !important;
+    max-height: 0 !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+    position: absolute !important;
+    top: -99999px !important;
+    left: -99999px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    clip: rect(0 0 0 0) !important;
+  }
+
+  .stackly-nav .brand,
+  .stackly-nav .brand *,
+  .stackly-nav .brand-img {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    width: auto !important;
+    height: 34px !important;
+    position: relative !important;
+    z-index: 1000 !important;
+  }
+
+  .stackly-nav .nav-burger,
+  .stackly-nav .nav-burger * {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 1000 !important;
+  }
+}
+
+
+/* ==========================================================================
+   ULTIMATE ABSOLUTE OVERFLOW KILLER (CLIP-PATH CAPSULE MASK)
+   ========================================================================== */
+.stackly-nav {
+  position: fixed !important;
+  top: 16px !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+}
+
+.stackly-nav .nav-inner {
+  pointer-events: auto !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  background: rgba(18, 18, 18, 0.94) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 100px !important;
+  padding: 8px 14px 8px 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
+  overflow: hidden !important;
+  position: relative !important;
+  z-index: 1000 !important;
+  clip-path: inset(0 round 100px) !important;
+  -webkit-clip-path: inset(0 round 100px) !important;
+}
+
+.stackly-nav .nav-links {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  margin: 0 !important;
+  padding: 4px !important;
+  transform: none !important;
+  float: none !important;
+}
+
+.stackly-nav .nav-links li,
+.stackly-nav .nav-links a {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  transform: none !important;
+  float: none !important;
+}
+
+@media (max-width: 991px) {
+  .stackly-nav .nav-links,
+  .stackly-nav .nav-links *,
+  .stackly-nav .nav-actions,
+  .stackly-nav .nav-actions * {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    top: -99999px !important;
+    left: -99999px !important;
+    width: 0 !important;
+    height: 0 !important;
+    font-size: 0 !important;
+  }
+}
+
+
+/* ==========================================================================
+   PERFECT FULL-WIDTH TOP HEADER WITH CAPSULE NAVBAR (MATCHING REFERENCE PHOTO)
+   ========================================================================== */
+body {
+  padding-top: 74px !important;
+}
+
+.hero, .page-hero {
+  margin-top: 0 !important;
+  padding-top: 60px !important;
+}
+
+.stackly-nav {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 10000 !important;
+  background: #06070A !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 10px 24px !important;
+  margin: 0 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8) !important;
+  overflow: hidden !important;
+}
+
+.stackly-nav .nav-inner {
+  pointer-events: auto !important;
+  max-width: 1280px !important;
+  margin: 0 auto !important;
+  background: rgba(20, 22, 30, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 100px !important;
+  padding: 6px 12px 6px 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  width: 100% !important;
+  position: relative !important;
+  z-index: 10001 !important;
+}
+
+@media (min-width: 992px) {
+  .stackly-nav .nav-links {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    align-items: center !important;
+    gap: 4px !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 3px !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 50px !important;
+    position: static !important;
+  }
+
+  .stackly-nav .nav-links li {
+    display: block !important;
+    position: static !important;
+  }
+
+  .stackly-nav .nav-links a {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 8px 18px !important;
+    font-family: var(--font-body) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #CBD5E1 !important;
+    border-radius: 30px !important;
+    text-decoration: none !important;
+    transition: all 0.25s ease !important;
+    white-space: nowrap !important;
+    position: static !important;
+  }
+
+  .stackly-nav .nav-links a:hover {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .stackly-nav .nav-links a.active {
+    color: #070707 !important;
+    background: #FFFFFF !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 18px rgba(255, 255, 255, 0.4) !important;
+  }
+
+  .stackly-nav .nav-actions {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    gap: 12px !important;
+    position: static !important;
+  }
+
+  .stackly-nav .btn-login {
+    color: #CBD5E1 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    padding: 8px 14px !important;
+    position: static !important;
+  }
+
+  .stackly-nav .btn-login:hover {
+    color: #FFFFFF !important;
+  }
+
+  .stackly-nav .btn-stackly {
+    padding: 8px 20px !important;
+    border-radius: 30px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    position: static !important;
+  }
+
+  .stackly-nav .nav-burger {
+    display: none !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .stackly-nav {
+    padding: 10px 16px !important;
+  }
+
+  .stackly-nav .nav-links,
+  .stackly-nav .nav-links *,
+  .stackly-nav .nav-actions,
+  .stackly-nav .nav-actions * {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    top: -99999px !important;
+  }
+
+  .stackly-nav .nav-burger {
+    display: flex !important;
+  }
+}
+
+
+/* ==========================================================================
+   10000% GUARANTEED CLICKABLE HAMBURGER BUTTON FIX
+   ========================================================================== */
+.stackly-nav .nav-burger,
+.nav-burger,
+#burgerBtn,
+.mobile-burger-btn {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  position: relative !important;
+  z-index: 10005 !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  user-select: none !important;
+  touch-action: manipulation !important;
+}
+
+.nav-burger *,
+#burgerBtn * {
+  pointer-events: none !important;
+}
+
+
+/* ==========================================================================
+   STRICT HAMBURGER BUTTON CONTROLLER: DESKTOP HIDDEN, MOBILE ONLY
+   ========================================================================== */
+@media (min-width: 992px) {
+  .stackly-nav .nav-burger,
+  .nav-burger,
+  #burgerBtn {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    position: absolute !important;
+    top: -99999px !important;
+    left: -99999px !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .stackly-nav .nav-burger,
+  .nav-burger,
+  #burgerBtn {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    position: relative !important;
+    z-index: 10005 !important;
+    user-select: none !important;
+    touch-action: manipulation !important;
+  }
+
+  .nav-burger *,
+  #burgerBtn * {
+    pointer-events: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   100% WORKING MOBILE DRAWER MENU SYSTEM (SMOOTH SLIDE & PERFECT LOCK)
+   ========================================================================== */
+.mobile-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  z-index: 99990 !important;
+  background: rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.3s ease, visibility 0.3s ease !important;
+}
+
+.mobile-overlay.is-open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.mobile-panel {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  z-index: 99999 !important;
+  background: #06070A !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 24px 28px !important;
+  transform: translateY(-100%) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, visibility 0.3s ease !important;
+  overflow-y: auto !important;
+}
+
+.mobile-panel.is-open {
+  transform: translateY(0) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.mobile-menu-links {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  margin-top: 32px !important;
+}
+
+.mobile-menu-links a {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  color: #F8FAFC !important;
+  text-decoration: none !important;
+  padding: 10px 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+body.menu-open {
+  overflow: hidden !important;
+  touch-action: none !important;
+}
+
+
+/* ==========================================================================
+   PERFECT MOBILE TEXT WRAPPING & ZERO CUTOFF PROTECTION
+   ========================================================================== */
+@media (max-width: 991px) {
+  p, span, h1, h2, h3, h4, h5, h6, a, li, .fc-text {
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+    max-width: 100% !important;
+  }
+
+  .footer-contact-item,
+  .fc-text,
+  footer a {
+    font-size: 13px !important;
+    word-break: break-all !important;
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
+    display: inline-block !important;
+    max-width: 100% !important;
+  }
+
+  .btn-stackly,
+  .btn-primary,
+  .btn-cta,
+  .btn-outline-s,
+  button,
+  .btn,
+  a.btn-stackly {
+    white-space: normal !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    hyphens: none !important;
+    word-break: normal !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+
+
+/* ==========================================================================
+   UNBEATABLE 100% RELIABLE MOBILE DRAWER MENU
+   ========================================================================== */
+#mobilePanel,
+.mobile-panel {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  z-index: 999999 !important;
+  background: #06070A !important;
+  background-color: #06070A !important;
+  padding: 24px 28px !important;
+  overflow-y: auto !important;
+}
+
+#mobilePanel.is-open,
+.mobile-panel.is-open {
+  display: flex !important;
+  flex-direction: column !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+
+#mobileOverlay,
+.mobile-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 999998 !important;
+  background: rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+#mobileOverlay.is-open,
+.mobile-overlay.is-open {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+#mobilePanel a,
+.mobile-panel a,
+.mobile-menu-links a {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  color: #FFFFFF !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  padding: 14px 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+
+/* ==========================================================================
+   200000% UNBEATABLE HAMBURGER TOUCH & CLICK GUARANTEE
+   ========================================================================== */
+.stackly-nav .nav-burger,
+.nav-burger,
+#burgerBtn {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  position: relative !important;
+  z-index: 200000 !important;
+  user-select: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  touch-action: manipulation !important;
+}
+
+.nav-burger *,
+#burgerBtn * {
+  pointer-events: none !important;
+}
+
+</style>
+
+
+<style id="stackly-zero-leak-nav-style">
+/* ==========================================================================
+   SOLID BLACK NAVBAR + MATCHING BRAND RED COLORS (PERFECT SCROLL LOCK)
+   ========================================================================== */
+.stackly-nav,
+.stackly-nav.scrolled,
+.stackly-nav.is-scrolled {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 99999 !important;
+  background: #000000 !important;
+  background-color: #000000 !important;
+  border-bottom: 1px solid rgba(239, 68, 68, 0.2) !important;
+  padding: 14px 60px !important;
+  margin: 0 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8) !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+}
+
+.stackly-nav .nav-inner,
+.stackly-nav.scrolled .nav-inner,
+.stackly-nav.is-scrolled .nav-inner {
+  pointer-events: auto !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 24px !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+  transform: none !important;
+}
+
+/* Brand / Logo shifted slightly right - Fixed position while scrolling */
+.stackly-nav .brand,
+.stackly-nav.scrolled .brand,
+.stackly-nav.is-scrolled .brand {
+  display: flex !important;
+  align-items: center !important;
+  text-decoration: none !important;
+  margin-left: 16px !important;
+  margin-right: auto !important;
+  flex-shrink: 0 !important;
+  z-index: 100001 !important;
+  transform: none !important;
+}
+
+.stackly-nav .brand-img,
+.stackly-nav.scrolled .brand-img,
+.stackly-nav.is-scrolled .brand-img {
+  height: 38px !important;
+  width: auto !important;
+  display: block !important;
+  object-fit: contain !important;
+}
+
+/* Center Nav Links */
+@media (min-width: 992px) {
+  .stackly-nav .nav-links,
+  .stackly-nav.scrolled .nav-links,
+  .stackly-nav.is-scrolled .nav-links {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    list-style: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+
+  .stackly-nav .nav-links li {
+    display: inline-block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .stackly-nav .nav-links a {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    padding: 8px 18px !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+    white-space: nowrap !important;
+    border-radius: 20px !important;
+  }
+
+  .stackly-nav .nav-links a:hover {
+    color: #EF4444 !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+  }
+
+  .stackly-nav .nav-links a.active {
+    color: #EF4444 !important;
+    font-weight: 600 !important;
+    background: rgba(239, 68, 68, 0.14) !important;
+  }
+
+  /* Right Side Action Buttons: Login (Filled Red) & Register (Outlined Red) */
+  .stackly-nav .nav-actions,
+  .stackly-nav.scrolled .nav-actions,
+  .stackly-nav.is-scrolled .nav-actions {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    gap: 14px !important;
+    margin-left: auto !important;
+    margin-right: 16px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .stackly-nav .btn-login {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #DC2626 !important;
+    color: #FFFFFF !important;
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    padding: 8px 24px !important;
+    border-radius: 50px !important;
+    border: 1.5px solid #DC2626 !important;
+    transition: all 0.25s ease !important;
+    white-space: nowrap !important;
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4) !important;
+    cursor: pointer !important;
+  }
+
+  .stackly-nav .btn-login:hover {
+    background: #EF4444 !important;
+    border-color: #EF4444 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.55) !important;
+  }
+
+  .stackly-nav .btn-stackly,
+  .stackly-nav .btn-outline-s {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    color: #EF4444 !important;
+    font-size: 14.5px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    padding: 8px 22px !important;
+    border-radius: 50px !important;
+    border: 1.5px solid #EF4444 !important;
+    transition: all 0.25s ease !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+  }
+
+  .stackly-nav .btn-stackly:hover,
+  .stackly-nav .btn-outline-s:hover {
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: #FFFFFF !important;
+    border-color: #F87171 !important;
+    transform: translateY(-1px) !important;
+  }
+
+  .stackly-nav .nav-burger {
+    display: none !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .stackly-nav,
+  .stackly-nav.scrolled,
+  .stackly-nav.is-scrolled {
+    padding: 12px 24px !important;
+  }
+
+  .stackly-nav .brand,
+  .stackly-nav.scrolled .brand,
+  .stackly-nav.is-scrolled .brand {
+    margin-left: 0 !important;
+  }
+
+  .stackly-nav .nav-links,
+  .stackly-nav .nav-links *,
+  .stackly-nav .nav-actions,
+  .stackly-nav .nav-actions * {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    top: -99999px !important;
+  }
+
+  .stackly-nav .nav-burger {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Mobile Hamburger Button */
+.stackly-nav .nav-burger,
+.nav-burger,
+#burgerBtn {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  position: relative !important;
+  z-index: 100005 !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 40px !important;
+  height: 40px !important;
+  border: 1.5px solid rgba(239, 68, 68, 0.4) !important;
+  border-radius: 8px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  padding: 0 !important;
+}
+
+.nav-burger span,
+#burgerBtn span {
+  display: block !important;
+  width: 18px !important;
+  height: 2px !important;
+  background: #FFFFFF !important;
+  position: relative !important;
+}
+
+.nav-burger span::before,
+.nav-burger span::after,
+#burgerBtn span::before,
+#burgerBtn span::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  width: 18px !important;
+  height: 2px !important;
+  background: #FFFFFF !important;
+  transition: transform 0.3s ease !important;
+}
+
+.nav-burger span::before,
+#burgerBtn span::before {
+  top: -6px !important;
+}
+
+.nav-burger span::after,
+#burgerBtn span::after {
+  top: 6px !important;
+}
+
+/* Hide Floating Up Arrow Button Completely */
+.to-top,
+.to-top.is-visible,
+div.to-top,
+a.to-top,
+button.to-top {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+</style>
+
+
+<script id="stackly-smooth-mobile-menu-js">
+function ensureMobileMenuDOM() {
+  var panel = document.getElementById("mobilePanel");
+  var overlay = document.getElementById("mobileOverlay");
+  if (!overlay) {
+    overlay = document.createElement("div");
+    overlay.className = "mobile-overlay";
+    overlay.id = "mobileOverlay";
+    overlay.onclick = closeMobileMenu;
+    document.body.appendChild(overlay);
+  }
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.className = "mobile-panel";
+    panel.id = "mobilePanel";
+    panel.innerHTML = `
+      <div class="mobile-panel-header" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:28px;">
+        <a href="index.html" class="brand"><img src="logo.webp" alt="Stackly Logo" class="brand-img" style="height:36px; width:auto;"></a>
+        <button class="mobile-close-btn" id="mobileCloseBtn" onclick="closeMobileMenu()" aria-label="Close Menu" style="background:transparent; border:none; color:#FFFFFF; font-size:24px; cursor:pointer;">✕</button>
+      </div>
+      <div class="mobile-menu-links">
+        <a href="index.html"><span>Home</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="services-partners.html"><span>Services &amp; Partners</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="about.html"><span>About</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="blog.html"><span>Blog</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="contact.html"><span>Contact</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="login.html"><span>Login</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="register.html" class="mobile-nav-register"><span>Register Account →</span></a>
+      </div>
+    `;
+    document.body.appendChild(panel);
+  }
+  return { panel: panel, overlay: overlay };
+}
+
+function openMobileMenu(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  var dom = ensureMobileMenuDOM();
+  var panel = dom.panel;
+  var overlay = dom.overlay;
+  var burger = document.getElementById("burgerBtn") || document.querySelector(".nav-burger");
+  if (panel) panel.classList.add("is-open");
+  if (overlay) overlay.classList.add("is-open");
+  if (burger) burger.classList.add("is-active");
+  document.body.classList.add("menu-open");
+}
+
+function closeMobileMenu(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  var panel = document.getElementById("mobilePanel");
+  var overlay = document.getElementById("mobileOverlay");
+  var burger = document.getElementById("burgerBtn") || document.querySelector(".nav-burger");
+  if (panel) panel.classList.remove("is-open");
+  if (overlay) overlay.classList.remove("is-open");
+  if (burger) burger.classList.remove("is-active");
+  document.body.classList.remove("menu-open");
+}
+
+function toggleMobileMenu(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  ensureMobileMenuDOM();
+  var panel = document.getElementById("mobilePanel");
+  if (panel && panel.classList.contains("is-open")) {
+    closeMobileMenu(e);
+  } else {
+    openMobileMenu(e);
+  }
+}
+</script>
+
+
+<script id="stackly-404-history-back-js">
+function goBackToPrevious(e) {
+  if (e && e.preventDefault) e.preventDefault();
+
+  var params = new URLSearchParams(window.location.search);
+  var rawFrom = (params.get('from') || params.get('src') || '').toLowerCase();
+  var tab = params.get('tab') || sessionStorage.getItem('stackly_dashboard_tab') || 'dashboard';
+
+  // 1. Direct match for from/src parameter
+  if (rawFrom) {
+    if (rawFrom.indexOf('dash') !== -1) {
+      window.location.href = 'dashboard.html?tab=' + encodeURIComponent(tab);
+      return false;
+    }
+    if (rawFrom.indexOf('about') !== -1) { window.location.href = 'about.html'; return false; }
+    if (rawFrom.indexOf('blog') !== -1) { window.location.href = 'blog.html'; return false; }
+    if (rawFrom.indexOf('contact') !== -1) { window.location.href = 'contact.html'; return false; }
+    if (rawFrom.indexOf('service') !== -1) { window.location.href = 'services-partners.html'; return false; }
+    if (rawFrom.indexOf('login') !== -1) { window.location.href = 'login.html'; return false; }
+    if (rawFrom.indexOf('register') !== -1) { window.location.href = 'register.html'; return false; }
+  }
+
+  // 2. Check referrer
+  if (document.referrer && document.referrer.trim() !== "" && document.referrer.indexOf("404.html") === -1) {
+    window.location.href = document.referrer;
+    return false;
+  }
+
+  // 3. Check browser history
+  if (window.history && window.history.length > 1) {
+    window.history.back();
+    return false;
+  }
+
+  // 4. Fallback
+  window.location.href = 'index.html';
+  return false;
+}
+</script>
+
+</head>
+<body>
+
+  <!-- Main Error Message Body -->
+  <main class="error-hero-container">
+    <div class="error-card">
+      <div class="error-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>ERROR CODE 404</span>
+      </div>
+
+      <div class="big-404-number">404</div>
+
+      <h1 class="error-heading">Page Not Found</h1>
+
+      <p class="error-description">
+        The link or social media page you clicked is unavailable, relocated, or currently undergoing scheduled maintenance.
+      </p>
+
+      <div class="btn-group-action">
+        <a href="index.html" class="btn-btn-home">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Go to Home</span>
+        </a>
+
+        <button class="btn-btn-back" onclick="goToPreviousPage()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Back to Previous</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+<script>
+let currentTheme = localStorage.getItem('stackly_theme') || 'light';
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  updateThemeIcon();
+});
+
+function toggleTheme() {
+  currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  localStorage.setItem('stackly_theme', currentTheme);
+  updateThemeIcon();
+}
+
+function updateThemeIcon() {
+  const icon = document.getElementById('theme-icon');
+  if (currentTheme === 'dark') {
+    icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  } else {
+    icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+  }
+}
+
+/* Functional Back Button Guaranteed via Browser History, URL Parameters, LocalStorage & Referrer */
+function goToPreviousPage(e) {
+  if (e && e.preventDefault) e.preventDefault();
+
+  // 1. Prioritize browser history back if valid history & referrer exists
+  if (window.history && window.history.length > 1 && document.referrer && !document.referrer.includes('404.html')) {
+    window.history.back();
+    return false;
+  }
+  
+  // 2. URL Query Parameter ?from=
+  var params = new URLSearchParams(window.location.search);
+  var fromPage = params.get('from') || params.get('src');
+  
+  if (fromPage && !fromPage.includes('404.html') && fromPage.trim() !== '') {
+    if (fromPage.toLowerCase().indexOf('dash') !== -1) {
+      var tab = params.get('tab') || sessionStorage.getItem('stackly_dashboard_tab') || 'dashboard';
+      window.location.href = 'dashboard.html?tab=' + encodeURIComponent(tab);
+      return false;
+    }
+    window.location.href = fromPage;
+    return false;
+  }
+  
+  // 3. LocalStorage / Document Referrer fallback
+  var lastPage = localStorage.getItem('stackly_last_page');
+  var currentUrl = window.location.href;
+  
+  if (lastPage && !lastPage.includes('404.html') && lastPage !== currentUrl) {
+    window.location.href = lastPage;
+    return false;
+  }
+  
+  if (document.referrer && !document.referrer.includes('404.html') && document.referrer !== currentUrl) {
+    window.location.href = document.referrer;
+    return false;
+  }
+  
+  // 4. Default to Home
+  window.location.href = 'index.html';
+  return false;
+}
+</script>
+
+<!-- Stackly Unique Glass Mask Navbar Scroll Script -->
+<script>
+(function() {
+  function handleNavScroll() {
+    var nav = document.querySelector('.stackly-nav');
+    if (nav) {
+      if (window.scrollY > 20) {
+        nav.classList.add('scrolled');
+        nav.classList.add('is-scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+        nav.classList.remove('is-scrolled');
+      }
+    }
+  }
+  window.addEventListener('scroll', handleNavScroll, { passive: true });
+  document.addEventListener('DOMContentLoaded', handleNavScroll);
+})();
+</script>
+
+</body>
+</html>
